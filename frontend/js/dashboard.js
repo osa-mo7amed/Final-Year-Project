@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!authContext) return;
 
   currentUserId = authContext.session.user.id;
+  await SavedJobs.start(currentUserId);
   await loadUserData();
   await loadProfileAndSkills();
   await generateAndRenderRecommendations();
@@ -139,13 +140,14 @@ async function generateAndRenderRecommendations() {
 
       <div class="job-meta-row" style="align-items: center; justify-content: space-between; margin-bottom: 0;">
         <span>${escapeHtml(job.job_type)} · Closes ${deadlineText}</span>
-        <div style="display: flex; gap: 8px;">
+        <div class="saved-job-actions">
           <a href="skill-analysis.html?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">Skill Analysis</a>
           <button class="btn btn-outline view-details-btn" data-id="${job.job_posting_id}" style="font-size: 0.82rem; padding: 6px 14px;">View Details</button>
         </div>
       </div>
     `;
 
+    card.querySelector('.job-meta-row > div').prepend(SavedJobs.button(job.job_posting_id));
     container.appendChild(card);
   });
 }
@@ -239,6 +241,7 @@ function openJobModal(job) {
   applyBtn.disabled = false;
   applyBtn.textContent = 'Apply to Position';
 
+  document.getElementById('modal-save-slot').replaceChildren(SavedJobs.button(job.job_posting_id));
   modal.classList.add('is-open');
 }
 

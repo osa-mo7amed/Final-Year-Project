@@ -1,6 +1,6 @@
 const { PGlite } = require('@electric-sql/pglite');
 const fs = require('node:fs');
-async function database() {
+async function database({savedJobs = true} = {}) {
   const db = new PGlite();
   await db.exec(`create role anon; create role authenticated; create role service_role;
     create schema auth;
@@ -10,7 +10,8 @@ async function database() {
     create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt()->>'sub')::uuid $$;
     grant usage on schema auth to authenticated,anon;
     grant execute on all functions in schema auth to authenticated,anon;`);
-  for (const f of ['001_schema.sql','002_rls_policies.sql','003_seed_skills.sql','005_seed_skill_guidance.sql','006_recommendation_rpc.sql','007_security_and_writes.sql']) {
+  for (const f of ['001_schema.sql','002_rls_policies.sql','003_seed_skills.sql','005_seed_skill_guidance.sql','006_recommendation_rpc.sql','007_security_and_writes.sql','008_saved_jobs.sql']) {
+    if (!savedJobs && f === '008_saved_jobs.sql') continue;
     await db.exec(fs.readFileSync(`db/${f}`,'utf8'));
   }
   return db;

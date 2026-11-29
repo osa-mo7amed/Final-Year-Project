@@ -81,8 +81,8 @@ test('migration is repeatable, preserves rows and grants, and RPC ranks assessed
 
 function uiContext(jobs,controller) {
   const elements={};
-  const el=id=>elements[id] ||= {textContent:'',innerHTML:'',style:{},children:[],setAttribute(){},appendChild(c){this.children.push(c)},classList:{add(){}}};
-  const ctx={window:{},document:{addEventListener(){},getElementById:el,createElement:()=>({style:{}})},performance:{now:()=>0},
+  const el=id=>elements[id] ||= {textContent:'',innerHTML:'',style:{},children:[],setAttribute(){},appendChild(c){this.children.push(c)},replaceChildren(...c){this.children=c;},classList:{add(){}}};
+  const ctx={SavedJobs:{button:()=>({}),availability:()=> 'Available'},window:{},document:{addEventListener(){},getElementById:el,createElement:()=>({style:{},querySelector:()=>({prepend(){},append(){},parentElement:{prepend(){},append(){}}})})},performance:{now:()=>0},
     supabaseClient:{rpc:async()=>({data:jobs,error:null})},URLSearchParams,console};
   vm.createContext(ctx);
   for(const file of ['recommendations',controller].filter(Boolean)) vm.runInContext(fs.readFileSync(`frontend/js/${file}.js`,'utf8'),ctx);

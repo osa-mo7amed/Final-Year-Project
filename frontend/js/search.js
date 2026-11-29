@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!authContext) return;
 
   currentUserId = authContext.session.user.id;
+  await SavedJobs.start(currentUserId);
   await loadUserData();
   await loadProfileAndSkills();
   await loadSkillsFilter();
@@ -242,6 +243,12 @@ function renderJobResults(jobs) {
       </div>
     `;
 
+    const actions = card.querySelector('a').parentElement;
+    actions.className = 'saved-job-actions';
+    actions.prepend(SavedJobs.button(job.job_posting_id));
+    card.querySelector('a').textContent = 'Skill Analysis';
+    const details = document.createElement('button'); details.className = 'btn btn-outline'; details.textContent = 'View Details';
+    details.onclick = () => SavedJobs.details(job); actions.append(details);
     container.appendChild(card);
   });
 }

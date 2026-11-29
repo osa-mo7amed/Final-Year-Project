@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!authContext) return;
 
   currentUserId = authContext.session.user.id;
+  await SavedJobs.start(currentUserId);
+  await SavedJobs.renderProfile();
+  document.addEventListener('saved-jobs-changed', SavedJobs.renderProfile);
   await loadUserData();
   await loadMasterSkills();
   await loadUserProfile();

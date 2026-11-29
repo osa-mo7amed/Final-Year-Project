@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!authContext) return;
 
   currentUserId = authContext.session.user.id;
+  await SavedJobs.start(currentUserId);
   await loadUserData();
   await loadProfileAndSkills();
 
@@ -22,13 +23,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   const jobIdParam = urlParams.get('job_id');
 
   if (jobIdParam) {
-    currentJobId = parseInt(jobIdParam, 10);
+    currentJobId = Number(jobIdParam);
     await analyzeJob(currentJobId);
   } else {
     await initJobSelector();
   }
 
   setupEventListeners();
+  document.addEventListener('saved-jobs-changed', () => {
+    if (!jobIdParam) { ++analysisRequest; initJobSelector(); }
+  });
 });
 
 // ----------------------------------------------------------------------------
@@ -71,50 +75,65 @@ async function loadProfileAndSkills() {
 // 2. Job Selector (if accessed directly)
 // ----------------------------------------------------------------------------
 async function initJobSelector() {
-  const selectBanner = document.getElementById('job-select-banner');
-  const jobSelect = document.getElementById('job-selector');
-  selectBanner.style.display = 'block';
-
-  const { data: jobs, error } = await supabaseClient
-    .from('job_postings')
-    .select('job_posting_id, title, company')
-    .eq('status', 'Active')
-    .order('created_at', { ascending: false });
-
-  if (!error && jobs && jobs.length > 0) {
-    jobSelect.innerHTML = '<option value="" disabled selected>Choose a job posting to inspect alignment...</option>';
-    jobs.forEach(j => {
-      const opt = document.createElement('option');
-      opt.value = j.job_posting_id;
-      opt.textContent = `${j.title} — ${j.company}`;
-      jobSelect.appendChild(opt);
-    });
-
-    jobSelect.addEventListener('change', () => {
-      currentJobId = parseInt(jobSelect.value, 10);
-      analyzeJob(currentJobId);
-    });
-
-    // Auto-analyze first job by default
-    currentJobId = jobs[0].job_posting_id;
-    jobSelect.value = currentJobId;
-    await analyzeJob(currentJobId);
+  const banner = document.getElementById('job-select-banner');
+  const select = document.getElementById('job-selector');
+  banner.style.display = 'block'; select.disabled = true;
+  resetAnalysis('Choose a saved job to inspect alignment.');
+  let rows;
+  try { rows = await SavedJobs.list(); }
+  catch (error) { resetAnalysis(error.message); return; }
+  select.innerHTML = '<option value="">Choose a saved job…</option>';
+  if (!rows.length) {
+    document.getElementById('analysis-state').innerHTML = 'No saved jobs yet. <a href="search.html">Explore jobs</a> to save an opportunity for analysis.';
+    return;
   }
+  rows.forEach(row => {
+    const job = row.job_postings, state = SavedJobs.availability(job);
+    const option = document.createElement('option'); option.value = row.job_posting_id;
+    option.textContent = job ? `${job.title} — ${job.company} · ${state}` : 'Unavailable listing';
+    option.disabled = state !== 'Available'; select.appendChild(option);
+  });
+  select.disabled = false;
+  select.onchange = () => {
+    currentJobId = Number(select.value);
+    if (currentJobId) analyzeJob(currentJobId); else { ++analysisRequest; resetAnalysis('Choose a saved job to inspect alignment.'); }
+  };
+  if (!rows.some(row => SavedJobs.availability(row.job_postings) === 'Available')) {
+    document.getElementById('analysis-state').innerHTML = 'Your saved jobs are closed or expired. <a href="search.html">Explore jobs</a> for available opportunities.';
+  }
+}
+
+let analysisRequest = 0;
+function resetAnalysis(message) {
+  currentJobData = null;
+  document.getElementById('analysis-results').hidden = true;
+  document.getElementById('analysis-state').textContent = message;
+  document.getElementById('header-job-subtitle').textContent = 'Skill Analysis';
+  document.getElementById('analysis-save-slot').replaceChildren();
+  ['header-apply-btn','bottom-apply-btn'].forEach(id => {
+    const button = document.getElementById(id); button.disabled = true; button.textContent = 'Apply Now';
+  });
 }
 
 // ----------------------------------------------------------------------------
 // 3. Analyze Selected Job Alignment & Gaps
 // ----------------------------------------------------------------------------
 async function analyzeJob(jobId) {
-  const btns = [document.getElementById('header-apply-btn'),document.getElementById('bottom-apply-btn')];
-  btns.forEach(b=>{b.disabled=true;b.textContent='Loading…';});
-  currentJobData = null;
+  const request = ++analysisRequest;
+  resetAnalysis('Loading skill analysis…');
   let job;
-  try { job = (await fetchRecommendations(currentUserId)).find(j=>j.job_posting_id===jobId); }
-  catch(err) { showToast(err.message,'error'); return; }
-  if (!job) {showToast('This listing is unavailable, closed or expired.','error');return;}
-  btns.forEach(b=>{b.disabled=false;b.textContent='Apply Now';});
-  currentJobData = job;
+  try { job = (await fetchRecommendations(currentUserId)).find(j => j.job_posting_id === jobId); }
+  catch (error) { if (request === analysisRequest) resetAnalysis(error.message); return; }
+  if (request !== analysisRequest) return;
+  if (!job || SavedJobs.availability(job) !== 'Available') {
+    resetAnalysis('This listing is unavailable, closed or expired. Applications and analysis are unavailable.');
+    return;
+  }
+  currentJobId = jobId; currentJobData = job;
+  document.getElementById('analysis-state').textContent = '';
+  document.getElementById('analysis-results').hidden = false;
+  document.getElementById('analysis-save-slot').replaceChildren(SavedJobs.button(jobId));
+  ['header-apply-btn','bottom-apply-btn'].forEach(id => {document.getElementById(id).disabled = false;});
 
   // Header Subtitle
   document.getElementById('header-job-subtitle').textContent =
