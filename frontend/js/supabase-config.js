@@ -9,4 +9,7 @@
 const SUPABASE_URL = 'https://uszwimitxmzqwtqlugxx.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzendpbWl0eG16cXd0cWx1Z3h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3MjcyMzgsImV4cCI6MjEwMzMwMzIzOH0.U-xI7B-q6SXEMtpLJ1FCen7zupAG_BssFtavJ91j-Oc';
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Keep the SDK's existing storage key so previously saved sessions still restore.
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});

@@ -49,6 +49,7 @@
 <script src="../js/auth.js"></script>
 <script>
   document.getElementById('login-form').addEventListener('submit', handleLogin);
+  resumeSavedSession();
   document.getElementById('forgot-password').addEventListener('click',async e=>{
     e.preventDefault(); const email=document.getElementById('email').value.trim();
     const box=document.getElementById('form-alert');

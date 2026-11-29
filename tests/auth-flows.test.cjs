@@ -1,5 +1,47 @@
 // Mocked SDK/controller regression. No network, real accounts or email delivery.
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+test('saved sessions resume from home and login using the database role',async()=>{
+ for(const role of ['Student','Graduate','Admin'])for(const prefix of ['', 'frontend/pages/']){
+  const s=setup();s.row({role,account_status:'Active'});
+  await s.ctx.resumeSavedSession(prefix);
+  assert.deepEqual(s.redirects,[prefix+(role==='Admin'?'admin-dashboard.html':'dashboard.html')]);
+  assert.equal(s.el('submit-btn').disabled,false);
+ }
+});
+test('signed-out visitors remain on public entry pages',async()=>{
+ const s=setup();s.auth.getSession=async()=>({data:{session:null},error:null});
+ await s.ctx.resumeSavedSession();assert.equal(s.redirects.length,0);
+ assert.equal(s.el('submit-btn').disabled,false);
+});
+test('session restoration denies missing, inactive or invalid database roles',async()=>{
+ for(const row of [null,{role:'Student',account_status:'Inactive'},{role:'Unknown',account_status:'Active'}]){
+  const s=setup();s.row(row);let signedOut=0;s.auth.signOut=async()=>{signedOut++;return {error:null}};
+  await s.ctx.resumeSavedSession();assert.equal(s.redirects.length,0);assert.equal(signedOut,1);
+ }
+});
+test('temporary account lookup errors preserve the session in login, guard and restoration',async()=>{
+ for(const action of ['handleLogin','requireAuth','resumeSavedSession']){
+  const s=setup();let signedOut=0;s.auth.signOut=async()=>{signedOut++;return {error:null}};
+  s.ctx.supabaseClient.from=()=>({select(){return this},eq(){return this},maybeSingle:async()=>({data:null,error:Error('offline')})});
+  await s.ctx[action](action==='handleLogin'?s.event:undefined);
+  assert.equal(signedOut,0);
+  assert.deepEqual(s.redirects,action==='requireAuth'?['login.html?reason=service']:[]);
+ }
+});
+test('session restoration failures preserve stored credentials and allow retry',async()=>{
+ for(const thrown of [false,true]){
+  const s=setup();let signedOut=0;s.auth.signOut=async()=>{signedOut++;return {}};
+  s.auth.getSession=async()=>{if(thrown)throw Error('offline');return {data:{session:null},error:Error('offline')}};
+  await s.ctx.resumeSavedSession();assert.equal(signedOut,0);assert.equal(s.redirects.length,0);
+  assert.match(s.el('form-alert').textContent,/could not be reached/);assert.equal(s.el('submit-btn').disabled,false);
+ }
+});
+test('primary client preserves sessions without changing the existing storage key',()=>{
+ let options;const ctx={window:{supabase:{createClient:(url,key,o)=>{options=o;return {}}}}};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('frontend/js/supabase-config.js','utf8'),ctx);
+ assert.equal(options.auth.persistSession,true);assert.equal(options.auth.autoRefreshToken,true);
+ assert.equal(options.auth.storageKey,undefined);
+});
 function setup(){
   const elements={},handlers={},redirects=[],alerts=[],timers=[];
   const el=id=>elements[id] ||= {value:'',disabled:false,textContent:'',className:'',addEventListener:(event,fn)=>handlers[id+':'+event]=fn};

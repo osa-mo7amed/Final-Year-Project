@@ -152,7 +152,10 @@ async function handleLogin(event) {
     .eq('id', data.user.id)
     .maybeSingle();
 
-  if (userError || !userRow) {
+  if (userError) {
+    return showAlert(alertBox, AUTH_CONNECTION_MESSAGE);
+  }
+  if (!userRow) {
     await supabaseClient.auth.signOut({scope:'local'});
     setLoading(submitBtn, false, 'Sign In');
     return showAlert(alertBox, 'Account details could not be loaded. Please retry or contact the administrator.');
@@ -200,10 +203,12 @@ async function handleLogout() {
 async function requireAuth(requiredRole = null) {
   try {
   const {data:{session},error} = await supabaseClient.auth.getSession();
-  if (error || !session) { window.location.replace('login.html'); return null; }
+  if (error) { window.location.replace('login.html?reason=service'); return null; }
+  if (!session) { window.location.replace('login.html'); return null; }
   const {data:userRow,error:userError} = await supabaseClient.from('users')
     .select('role,full_name,account_status').eq('id',session.user.id).maybeSingle();
-  if (userError || !userRow || userRow.account_status !== 'Active' || !resolveEffectiveRole(userRow)) {
+  if (userError) {window.location.replace('login.html?reason=service');return null;}
+  if (!userRow || userRow.account_status !== 'Active' || !resolveEffectiveRole(userRow)) {
     await supabaseClient.auth.signOut({scope:'local'});
     window.location.replace('login.html?reason=account'); return null;
   }
@@ -212,6 +217,34 @@ async function requireAuth(requiredRole = null) {
   } catch {
     window.location.replace('login.html?reason=service');
     return null;
+  }
+}
+
+// Public entry points should resume an existing session, not ask for credentials again.
+// The SDK restores/refreshes storage; database status and role still gate navigation.
+async function resumeSavedSession(pageDirectory = '') {
+  const button = document.getElementById('submit-btn');
+  if (button) button.disabled = true;
+  try {
+    const {data:{session},error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (!session) return;
+    const {data:row,error:accountError} = await supabaseClient.from('users')
+      .select('role,account_status').eq('id',session.user.id).maybeSingle();
+    if (accountError) throw accountError;
+    if (!row || row.account_status !== 'Active' || !resolveEffectiveRole(row)) {
+      await supabaseClient.auth.signOut({scope:'local'});
+      const box = document.getElementById('form-alert');
+      if (box) showAlert(box,'This account is unavailable. Please contact the administrator.');
+      return;
+    }
+    window.location.replace(pageDirectory + (row.role === 'Admin' ? 'admin-dashboard.html' : 'dashboard.html'));
+  } catch {
+    const box = document.getElementById('form-alert');
+    if (box) showAlert(box,AUTH_CONNECTION_MESSAGE);
+    // Leave stored credentials intact so reopening/retrying can recover after an outage.
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
