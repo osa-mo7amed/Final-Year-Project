@@ -129,11 +129,12 @@ async function analyzeJob(jobId) {
 
   const matchedSkills = job.matched_skills || [];
   const missingSkills = job.missing_skills || [];
-  const totalScore = Number(job.match_score).toFixed(2);
+  const assessment = assessmentView(job);
   const jobSkillsList = [...matchedSkills,...missingSkills];
 
   // Update UI Elements
-  document.getElementById('analysis-score-num').textContent = `${totalScore}%`;
+  document.getElementById('analysis-score-num').textContent = assessment.label;
+  document.getElementById('analysis-score-num').style.fontSize = assessment.insufficient ? '1.2rem' : '1.6rem';
 
   const totalJobSkillsCount = jobSkillsList.length;
   const matchedCount = matchedSkills.length;
@@ -143,13 +144,13 @@ async function analyzeJob(jobId) {
   document.getElementById('missing-count-badge').textContent = `(${missingCount}/${totalJobSkillsCount})`;
 
   const summaryTextEl = document.getElementById('analysis-summary-text');
-  summaryTextEl.textContent = job.explanation;
+  summaryTextEl.textContent = `${assessment.counts} ${job.explanation}`;
 
   // Render Matched Skills (✓ Green)
   const matchedListEl = document.getElementById('matched-skills-list');
   matchedListEl.innerHTML = '';
   if (matchedSkills.length === 0) {
-    matchedListEl.innerHTML = '<span style="color: var(--text-dim); font-size: 0.88rem;">No matching skills identified for this posting.</span>';
+    matchedListEl.textContent = assessment.insufficient ? 'No mapped requirements to compare.' : 'No matching skills identified for this posting.';
   } else {
     matchedSkills.forEach(s => {
       const chip = document.createElement('div');
@@ -165,7 +166,7 @@ async function analyzeJob(jobId) {
   const missingListEl = document.getElementById('missing-skills-list');
   missingListEl.innerHTML = '';
   if (missingSkills.length === 0) {
-    missingListEl.innerHTML = '<span style="color: #4ade80; font-size: 0.88rem;">No listed skill gaps. This does not assess experience or guarantee suitability.</span>';
+    missingListEl.textContent = assessment.gapMessage;
   } else {
     missingSkills.forEach(s => {
       const chip = document.createElement('div');
@@ -178,22 +179,18 @@ async function analyzeJob(jobId) {
   }
 
   // Render Structured Guidance
-  renderGuidance(missingSkills);
+  renderGuidance(missingSkills, assessment);
 }
 
 // ----------------------------------------------------------------------------
 // 4. Render Structured Improvement Guidance (Figure 4.7)
 // ----------------------------------------------------------------------------
-function renderGuidance(missingSkills) {
+function renderGuidance(missingSkills, assessment) {
   const container = document.getElementById('guidance-container');
   container.innerHTML = '';
 
   if (missingSkills.length === 0) {
-    container.innerHTML = `
-      <div style="padding: 16px; color: #4ade80; font-size: 0.95rem;">
-        🎉 Outstanding! You have no skill gaps for this position. Review the full role requirements before applying.
-      </div>
-    `;
+    container.textContent = assessment.gapMessage;
     return;
   }
 

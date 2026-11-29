@@ -13,7 +13,7 @@ const {metrics,aggregate}=require('./metrics');
       const profile={field_of_study:student.field,career_interests:student.interests,skill_ids:student.skills.map(sid)};
       const start=performance.now();const ranking=[];
       for(const job of jobs){const {rows:[{value}]}=await db.query('select public.score_compatibility($1,$2) value',[profile,job]);ranking.push({job_id:job.id,...value});}
-      ranking.sort((a,b)=>b.match_score-a.match_score||a.job_id-b.job_id);
+      ranking.sort((a,b)=>Number(a.match_score==null)-Number(b.match_score==null)||b.match_score-a.match_score||a.job_id-b.job_id);
       const ids=ranking.map(j=>j.job_id);
       rows.push({profile_id:student.profile_id,ranking,metrics:metrics(ids,student.ground_truth,5),p3:metrics(ids,student.ground_truth,3).precision,p10:metrics(ids,student.ground_truth,10).precision,localSqlMs:performance.now()-start});
     }

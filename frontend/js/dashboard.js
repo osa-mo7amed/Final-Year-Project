@@ -119,7 +119,7 @@ async function generateAndRenderRecommendations() {
       skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name || s)}</span>`;
     });
 
-    const matchScore = Number(job.match_score).toFixed(2);
+    const assessment = assessmentView(job);
 
     card.innerHTML = `
       <div class="job-card-header">
@@ -128,7 +128,7 @@ async function generateAndRenderRecommendations() {
           <div class="job-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</div>
         </div>
         <div class="score-badge">
-          ${matchScore}% match
+          ${escapeHtml(assessment.label)}<br><small>${escapeHtml(assessment.counts)}</small>
         </div>
       </div>
 
@@ -220,7 +220,7 @@ function openJobModal(job) {
     <span><strong>Type:</strong> ${escapeHtml(job.job_type)}</span>
     <span><strong>Industry:</strong> ${escapeHtml(job.industry || 'General')}</span>
     <span><strong>Closing Date:</strong> ${deadlineText}</span>
-    <span class="score-badge">${Number(job.match_score).toFixed(2)}% Match</span>
+    <span class="score-badge">${escapeHtml(assessmentView(job).label)}<br><small>${escapeHtml(assessmentView(job).counts)}</small></span>
   `;
 
   const skillsContainer = document.getElementById('modal-skills');

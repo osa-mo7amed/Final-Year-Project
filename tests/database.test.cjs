@@ -73,14 +73,14 @@ test('admin manages users; self lockout denied; inactive and revoked sessions bl
 test('scoring: weights, rounding, empty lists, literal interests, normalized field',async()=>{
   await actor(db,admin);
   const score=async(p,j)=>(await db.query('select public.score_compatibility($1,$2) value',[p,j])).rows[0].value;
-  assert.equal((await score({},{})).match_score,50);
+  assert.equal((await score({},{})).match_score,null);
   const skills=[1,2,3].map(skill_id=>({skill_id,is_required:true})).concat({skill_id:4,is_required:false});
   const p={skill_ids:[1,2,4],field_of_study:' Computer Science ',career_interests:'Python, missing, PYTHON, ,'};
   const j={skills,industry:'SOFTWARE',title:'Python engineer'};
-  assert.equal((await score(p,j)).match_score,75.83);
+  assert.equal((await score(p,j)).match_score,60.83);
   assert.equal((await score({...p,career_interests:'['},j)).factors.interests,0);
   assert.equal((await score({...p,field_of_study:''},{...j,industry:''})).factors.field,0);
-  assert.equal((await score({skill_ids:[1,2,3,4],field_of_study:'Software',career_interests:'Python'},j)).match_score,100);
+  assert.equal((await score({skill_ids:[1,2,3,4],field_of_study:'Software',career_interests:'Python'},j)).match_score,85);
 });
 test('profile completeness UI and database agree across skill thresholds',async()=>{
   const strength=require('../frontend/js/profile-strength');

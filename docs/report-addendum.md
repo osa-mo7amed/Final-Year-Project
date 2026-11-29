@@ -53,7 +53,7 @@ Five intentional authenticated SECURITY DEFINER entry points remain advisor warn
 search paths are empty. This is not a claim that all security risks are eliminated. See setup notes for the
 remaining leaked-password-protection setting and operational backup requirements.
 
-## Authoritative scoring specification (engine v2)
+## Authoritative scoring specification (engine v3; hosted migration applied 30 November 2026)
 
 `score = round(50*required + 20*preferred + 15*field + 15*interests, 2)`.
 Weights are unchanged, heuristic and not empirically optimized. They are compatibility indicators, never hiring
@@ -61,20 +61,21 @@ probabilities. Technical and soft skills are both assigned required/preferred st
 
 - Skills match exact numeric IDs from the shared catalogue. Name case does not enter scoring; no fuzzy matching,
   synonym inference, proficiency or certification recognition is performed. Database uniqueness prevents duplicates.
-- Required coverage = matched required / all required; a job with no required skills receives 1 for this component
-  (50 points), explicitly disclosed in the explanation. There is no weight redistribution.
+- Required coverage = matched required / all required; no required skills means zero points, not satisfied requirements.
+  No mapped required or preferred skills returns a null score (insufficient requirements to assess).
+  Preferred-only assessments are explicitly limited. There is no weight redistribution.
 - Preferred coverage = matched preferred / all preferred; zero preferred skills gives zero for this component.
-- Field values are trimmed and lowercased. Exact nonempty field/industry equality matches. CS, Software Engineering
-  and IT map to Information Technology, Software, Telecommunications and E-Commerce & Tech. Electrical Engineering
-  and Electrical Power Engineering map to Engineering & Energy and Telecommunications. No substring shortcut is used.
+- Field points remain zero: employer industry does not establish role-specific academic compatibility, and the
+  schema cannot reliably represent explicit role field requirements. This component is unassessed.
 - Interests are comma-separated, trimmed, lowercased, deduplicated, with empty tags removed. A tag matches as a
-  literal substring of title plus description; the interest factor is the fraction of tags matched. Regex characters
+  literal substring of the role title after removing URLs and bracketed markers; the interest factor is the fraction of tags matched. Regex characters
   are literal. No stemming: “software development” does not automatically match “software developer”.
 - Missing field/interests contribute zero; no user skills match zero listed skills. Empty profiles receive a completion
   prompt. Search still supports exploration with sparse data; this relaxes FYP1's recommendation precondition and
-  should be acknowledged by the supervisor. A no-required-skills job can still receive 50 points for an empty profile.
+  should be acknowledged by the supervisor. Empty profiles receive zero for assessed jobs, null for unmapped jobs.
+  Description text is excluded from interest scoring because it mixes vacancy prose and provenance metadata.
 - Only Active jobs with no deadline or a deadline on/after today's Asia/Kuala_Lumpur date are returned. Today is inclusive.
-- Sort by two-decimal score descending, deadline ascending with null last, then numeric job ID ascending.
+- Sort by two-decimal score descending with null scores last, deadline ascending with null last, then numeric job ID ascending.
 - Low scores remain visible for exploration and explanations show actual points. Empty result sets are a legitimate
   state. Backend errors show a retry message; there is no browser scoring fallback.
 

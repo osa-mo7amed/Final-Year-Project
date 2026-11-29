@@ -576,7 +576,7 @@ select.form-control {
 
 /* Tiered Contextual Score Badges */
 .score-badge {
-  display: inline-flex;
+  display: inline-block;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
@@ -587,7 +587,9 @@ select.form-control {
   background: rgba(99, 102, 241, 0.14);
   border: 1px solid rgba(99, 102, 241, 0.35);
   color: #a5b4fc;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 /* Tier High: Emerald Verified Fit (>= 80%) */
@@ -686,9 +688,11 @@ select.form-control {
 }
 
 .big-score-circle {
-  width: 126px;
-  height: 126px;
-  border-radius: 50%;
+  width: min(100%, 420px);
+  min-height: 126px;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
   border: 4px solid var(--im-accent);
   display: inline-flex;
   flex-direction: column;
@@ -705,7 +709,8 @@ select.form-control {
   font-size: 2.1rem;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .big-score-label {

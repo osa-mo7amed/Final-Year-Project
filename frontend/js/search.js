@@ -164,7 +164,7 @@ function applyFiltersAndRender() {
   });
 
   // Sort by match score descending
-  filtered.sort((a, b) => b.match_score - a.match_score);
+  filtered.sort(compareAssessments);
 
   renderJobResults(filtered);
 }
@@ -223,7 +223,7 @@ function renderJobResults(jobs) {
               <div class="job-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</div>
             </div>
             <div class="score-badge" style="font-size: 0.85rem; padding: 4px 10px;">
-              ${job.match_score}%
+              ${escapeHtml(assessmentView(job).label)}<br><small>${escapeHtml(assessmentView(job).counts)}</small>
             </div>
           </div>
 

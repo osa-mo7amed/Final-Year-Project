@@ -2,6 +2,9 @@
 
 ## Reproducible synthetic regression
 
+The saved results below predate the requirement-aware engine v3 change. They have not been
+regenerated or validated against the new scorer and must not be presented as its results.
+
 Run `node evaluation/benchmark_accuracy.js` after `pnpm install --frozen-lockfile`.
 It executes the production `score_compatibility` SQL using local PGlite, saves
 `evaluation/results/synthetic-v1.json`, and records engine/dataset SHA-256 hashes.
