@@ -35,9 +35,8 @@ function render(){
     card.append(node('p',[...(p.reasons||[]),...(p.unknown||[])].map(x=>x.replaceAll('_',' ')).join(' · ')||'Platform eligibility checks passed.'));
     if(p.source){
       card.append(node('p',`${p.source.provider} / ${p.source.publisher} · Retrieved ${p.source.retrieved_at} · ${p.source.availability}`));
-      for(const [label,url] of [['Original source',p.source.source_url],['Application destination',p.source.application_url]]){
-        if(/^https?:\/\//i.test(url||'')){const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';card.append(a,document.createTextNode(' · '));}
-      }
+      const url=p.source.application_url;
+      if(/^https?:\/\//i.test(url||'')){const a=node('a','Apply now');a.href=url;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}
     }
     const detail=node('details');detail.append(node('summary','Requirements and proposed changes'));
     detail.append(node('h4','Required and preferred skills'));
