@@ -20,7 +20,10 @@ function backend(token,fetchImpl=fetch) {
     let response;
     try {response=await fetchImpl(new URL(path,url),{method:body===undefined?'GET':'POST',headers:{apikey:key,Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000),redirect:'error'});}catch{throw new Error('database_unavailable');}
     if(!response.ok)throw new Error(response.status===401||response.status===403?'not_authorized':'database_request_failed_check_migration');
-    return response.json();
+    // PostgREST returns no body for SQL functions returning void (HTTP 204).
+    if(response.status===204)return null;
+    const text=await response.text();
+    return text.trim()?JSON.parse(text):null;
   };
 }
 async function readBody(req) {
