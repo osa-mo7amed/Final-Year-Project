@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | My Profile</title>
+  <title>InternMatch | My profile</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -21,15 +21,15 @@
     </div>
     <ul class="nav-menu">
       <li><a href="/dashboard" class="nav-link"><span>📊</span> Dashboard</a></li>
-      <li><a href="/profile" class="nav-link active"><span>👤</span> My Profile</a></li>
-      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill Analysis</a></li>
-      <li><a href="/jobs" class="nav-link"><span>🔍</span> Search Jobs</a></li>
+      <li><a href="/profile" class="nav-link active"><span>👤</span> Profile</a></li>
+      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill analysis</a></li>
+      <li><a href="/jobs" class="nav-link"><span>🔍</span> Jobs</a></li>
     </ul>
-    <div class="sidebar-tip"><strong>A little progress, every day.</strong>Keep your skills up to date. Your next opportunity starts with you.</div>
+    <div class="sidebar-tip"><strong>Keep your profile current.</strong>Add skills as you learn them, then save your changes.</div>
     <div class="sidebar-user">
-      <div class="user-name" id="sidebar-user-name">Loading...</div>
+      <div class="user-name" id="sidebar-user-name">Loading…</div>
       <div class="user-id" id="sidebar-user-role">Student</div>
-      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign Out</button>
+      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign out</button>
     </div>
   </aside>
 
@@ -37,19 +37,19 @@
   <main class="app-main" id="main-content">
     <header class="main-header">
       <div>
-        <h2>Manage Profile</h2>
-        <span style="font-size: 0.82rem; color: var(--im-text-dim);">Academic background, self-reported competencies, and career goals</span>
+        <h2>My profile</h2>
+        <span style="font-size: 0.82rem; color: var(--im-text-dim);">Your education, self-reported skills, and career interests</span>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span id="header-strength-badge" style="font-size: 0.88rem; font-weight: 700; color: var(--im-match-text); background: rgba(16, 185, 129, 0.1); padding: 5px 12px; border-radius: var(--radius-full); border: 1px solid var(--im-match-line);">
           • Completeness: <span id="header-strength-val" style="font-family: var(--font-mono);">0%</span>
         </span>
-        <button id="save-profile-btn" disabled class="btn btn-primary" style="padding: 9px 22px;">Save Changes</button>
+        <button id="save-profile-btn" disabled class="btn btn-primary" style="padding: 9px 22px;">Save changes</button>
       </div>
     </header>
 
     <div class="main-content">
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">THE FOUNDATION OF YOUR NEXT CHAPTER</span><h1>A profile that opens possibilities.</h1><p>Bring your experience, skills, and ambitions together to make your matches more personal.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR PROFILE</span><h1>Describe your skills and interests.</h1><p>Keep your education and skills up to date. Save your changes to use them in recommendations.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
       <div id="profile-alert" class="alert-toast"></div>
 
       <!-- Profile Strength Card -->
@@ -57,7 +57,7 @@
         <div class="strength-header">
           <div class="strength-label">
             <span>🎓</span>
-            <span>Profile Readiness & Recommendation Precision</span>
+            <span>Profile completeness</span>
           </div>
           <span class="strength-value" id="strength-display-val">0%</span>
         </div>
@@ -67,37 +67,37 @@
         <div class="strength-hint" id="strength-hint">Add academic information, technical skills, and career interests to make your compatibility scores more useful.</div>
       </div>
 
-      <!-- Form: Academic Background -->
+      <!-- Form: Education -->
       <div class="card">
         <div class="card-header">
-          <h3>Academic Background</h3>
+          <h3>Education</h3>
           <span style="font-size: 0.82rem; color: var(--im-text-dim);">Your education at a glance</span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;" class="responsive-form-grid">
           <div class="form-group">
-            <label class="form-label" for="institution">Institution / University</label>
+            <label class="form-label" for="institution">Institution or university</label>
             <input disabled type="text" id="institution" class="form-control" placeholder="e.g. Universiti Tenaga Nasional" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="programme">Programme Name</label>
-            <input disabled type="text" id="programme" class="form-control" placeholder="e.g. Bachelor of Software Engineering" />
+            <label class="form-label" for="programme">Programme</label>
+            <input disabled type="text" id="programme" class="form-control" placeholder="e.g. BSc Computing" />
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;" class="responsive-form-grid">
           <div class="form-group">
-            <label class="form-label" for="fieldOfStudy">Field of Study</label>
+            <label class="form-label" for="fieldOfStudy">Field of study</label>
             <input disabled type="text" id="fieldOfStudy" class="form-control" placeholder="e.g. Software Engineering" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="yearOfStudy">Year of Study</label>
+            <label class="form-label" for="yearOfStudy">Year of study</label>
             <select disabled id="yearOfStudy" class="form-control">
 <option value="">Not specified</option>
-              <option value="1">1st Year</option>
-              <option value="2">2nd Year</option>
-              <option value="3">3rd Year</option>
-              <option value="4">4th Year / Final Year</option>
-              <option value="0">Graduated (Fresh Graduate)</option>
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+              <option value="0">Graduated</option>
             </select>
           </div>
           <div class="form-group">
@@ -107,12 +107,12 @@
         </div>
       </div>
 
-      <!-- Card: Technical Skills -->
+      <!-- Card: Technical skills -->
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>Technical Skills</h3>
-            <p style="font-size: 0.82rem; color: var(--im-text-dim); margin-top: 2px;">Languages, frameworks, databases, and developer tooling</p>
+            <h3>Technical skills</h3>
+            <p style="font-size: 0.82rem; color: var(--im-text-dim); margin-top: 2px;">Programming languages, software, and tools you use</p>
           </div>
           <span style="font-size: 0.8rem; color: var(--im-match-text); background: rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: var(--radius-full); border: 1px solid var(--im-match-line);">
             Add skills you can demonstrate
@@ -123,9 +123,9 @@
         </div>
         <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
           <select disabled id="tech-skill-select" class="form-control" style="max-width: 340px;">
-            <option value="" disabled selected>Select a technical skill...</option>
+            <option value="" disabled selected>Select a technical skill</option>
           </select>
-          <button id="add-tech-skill-btn" disabled class="btn btn-secondary">+ Add Technical Skill</button>
+          <button id="add-tech-skill-btn" disabled class="btn btn-secondary">Add skill</button>
         </div>
       </div>
 
@@ -133,8 +133,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>Soft & Professional Skills</h3>
-            <p style="font-size: 0.82rem; color: var(--im-text-dim); margin-top: 2px;">Interpersonal communication, leadership, and problem-solving abilities</p>
+            <h3>Soft skills</h3>
+            <p style="font-size: 0.82rem; color: var(--im-text-dim); margin-top: 2px;">Communication, teamwork, and problem-solving skills</p>
           </div>
         </div>
         <div class="tag-container" id="soft-skills-container">
@@ -142,29 +142,29 @@
         </div>
         <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
           <select disabled id="soft-skill-select" class="form-control" style="max-width: 340px;">
-            <option value="" disabled selected>Select a soft skill...</option>
+            <option value="" disabled selected>Select a soft skill</option>
           </select>
-          <button id="add-soft-skill-btn" disabled class="btn btn-secondary">+ Add Soft Skill</button>
+          <button id="add-soft-skill-btn" disabled class="btn btn-secondary">Add skill</button>
         </div>
       </div>
 
       <!-- Card: Career Interests & Certifications -->
       <div class="card">
         <div class="card-header">
-          <h3>Career Interests & Professional Certifications</h3>
+          <h3>Career interests and certifications</h3>
         </div>
         <div class="form-group">
-          <label class="form-label" for="careerInterests">Target Career Specializations (comma-separated)</label>
-          <input disabled type="text" id="careerInterests" class="form-control" placeholder="e.g. Web Development, Cloud Engineering, Software Architecture" />
+          <label class="form-label" for="careerInterests">Career interests (separate with commas)</label>
+          <input disabled type="text" id="careerInterests" class="form-control" placeholder="e.g. Web development, cloud" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="certifications">Professional Certifications & Micro-Credentials</label>
-          <input disabled type="text" id="certifications" class="form-control" placeholder="e.g. AWS Certified Cloud Practitioner, Cisco CCNA" />
+          <label class="form-label" for="certifications">Certifications</label>
+          <input disabled type="text" id="certifications" class="form-control" placeholder="e.g. AWS certification" />
         </div>
       </div>
 
       <section class="card" aria-labelledby="saved-jobs-heading">
-        <div class="card-header"><h3 id="saved-jobs-heading">Saved Jobs</h3></div>
+        <div class="card-header"><h3 id="saved-jobs-heading">Saved jobs</h3></div>
         <div id="saved-jobs-list" aria-live="polite">Loading saved jobs…</div>
       </section>
     </div>

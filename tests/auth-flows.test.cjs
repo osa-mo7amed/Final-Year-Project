@@ -58,6 +58,15 @@ test('registration sends explicit verification destination and does not assert d
  const s=setup();let args;s.auth.signUp=async a=>(args=a,{data:{user:{identities:[{}]},session:null}});
  await s.ctx.handleRegister(s.event);assert.equal(args.options.emailRedirectTo,'http://127.0.0.1:8080/frontend/pages/profile.html');assert.match(s.el('form-alert').textContent,/Check your email/);assert.equal(s.el('submit-btn').disabled,false);
 });
+test('registration feedback follows confirmation settings and hides backend errors',async()=>{
+ const s=setup();s.auth.signUp=async()=>({data:{user:{identities:[{}]},session:{user:{id:'synthetic'}}}});
+ await s.ctx.handleRegister(s.event);
+ assert.equal(s.el('form-alert').textContent,'Account created. You can now sign in.');
+ const failure=setup();failure.auth.signUp=async()=>({error:{message:'database trigger secret detail'}});
+ await failure.ctx.handleRegister(failure.event);
+ assert.equal(failure.el('form-alert').textContent,'Your account could not be created. Check your details and try again later.');
+ assert.equal(failure.form.wasReset,undefined);assert.equal(failure.timers.length,0);
+});
 test('registration validation and duplicate response do not reset form or redirect',async()=>{
  const s=setup();let calls=0;s.auth.signUp=async()=>{calls++;return {data:{user:{identities:[]}}}};
  s.form.confirmPassword.value='mismatch';await s.ctx.handleRegister(s.event);assert.equal(calls,0);
@@ -67,7 +76,7 @@ test('registration transport failure restores submit control',async()=>{
  const s=setup();s.auth.signUp=async()=>{throw Error('offline')};await s.ctx.handleRegister(s.event);assert.equal(s.el('submit-btn').disabled,false);assert.match(s.el('form-alert').textContent,/could not be reached/);
 });
 test('login rejects invalid credentials and does not reveal which field failed',async()=>{
- const s=setup();s.auth.signInWithPassword=async()=>({error:{message:'user missing'}});await s.ctx.handleLogin(s.event);assert.match(s.el('form-alert').textContent,/Incorrect email or password/);assert.match(s.ctx.location.href,/register/);
+ const s=setup();s.auth.signInWithPassword=async()=>({error:{message:'user missing'}});await s.ctx.handleLogin(s.event);assert.match(s.el('form-alert').textContent,/Unable to sign in. Check your email and password/);assert.match(s.ctx.location.href,/register/);
 });
 
 test('returned SDK connection errors preserve registration inputs and allow retry',async()=>{
@@ -92,7 +101,7 @@ test('login uses database role for routing',async()=>{
  for(const role of ['Student','Graduate','Admin']){const s=setup();s.row({role,account_status:'Active'});await s.ctx.handleLogin(s.event);assert.equal(s.ctx.location.href,role==='Admin'?'/admin':'/dashboard');}
 });
 test('logout reported and thrown errors do not claim successful redirect',async()=>{
- for(const thrown of [false,true]){const s=setup();s.auth.signOut=async()=>{if(thrown)throw Error('offline');return {error:Error('offline')}};await s.ctx.handleLogout();assert.equal(s.redirects.length,0);assert.match(s.alerts[0],/failed/);}
+ for(const thrown of [false,true]){const s=setup();s.auth.signOut=async()=>{if(thrown)throw Error('offline');return {error:Error('offline')}};await s.ctx.handleLogout();assert.equal(s.redirects.length,0);assert.match(s.alerts[0],/could not be signed out/);}
  const s=setup();await s.ctx.handleLogout();assert.deepEqual(s.redirects,['/login']);
 });
 test('guard returns null and redirects after session or profile transport failure',async()=>{
@@ -108,5 +117,5 @@ test('admin signup is isolated and cleanup failure restores control',async()=>{
  const s=setup();const notices=[];let options;s.ctx.SUPABASE_URL='https://example.invalid';s.ctx.SUPABASE_ANON_KEY='synthetic-public-placeholder';s.ctx.showToast=m=>notices.push(m);s.ctx.fetchAdminUsers=async()=>{};
  s.ctx.window.supabase={createClient:(u,k,o)=>{options=o;return {auth:{signUp:async()=>({data:{session:null,user:{identities:[{}]}}}),getSession:async()=>{throw Error('offline')}}}}};
  const form={reportValidity:()=>true,reset(){},elements:Object.fromEntries(['newEmail','newPassword','newName','newRole','newField'].map(n=>[n,{value:n==='newRole'?'Student':'Synthetic'}]))};
- s.load('frontend/js/admin-create-user.js');await s.handlers['create-user-form:submit']({preventDefault(){},target:form});assert.equal(options.auth.persistSession,false);assert.equal(options.auth.storageKey,'internmatch-account-creation');assert.equal(s.el('create-user-btn').disabled,false);assert.match(notices.at(-1),/sign out could not be confirmed/);
+ s.load('frontend/js/admin-create-user.js');await s.handlers['create-user-form:submit']({preventDefault(){},target:form});assert.equal(options.auth.persistSession,false);assert.equal(options.auth.storageKey,'internmatch-account-creation');assert.equal(s.el('create-user-btn').disabled,false);assert.match(notices.at(-1),/temporary session could not be signed out/);
 });

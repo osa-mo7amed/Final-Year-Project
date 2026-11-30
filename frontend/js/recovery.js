@@ -4,7 +4,7 @@ document.getElementById('recovery-form').addEventListener('submit',async event=>
   try{
     const password=document.getElementById('password').value;
     if(password.length<8)throw new Error('Use at least 8 characters.');
-    if(password!==document.getElementById('confirmPassword').value)throw new Error('Passwords do not match.');
+    if(password!==document.getElementById('confirmPassword').value)throw new Error('Passwords do not match. Enter the same password in both fields.');
     const {data:{session}}=await supabaseClient.auth.getSession();
     if(!session)throw new Error('Open a valid password recovery link from your email first.');
     const {error}=await supabaseClient.auth.updateUser({password});if(error)throw new Error('Password could not be changed. Request a new recovery link.');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Vacancy Management</title>
+  <title>InternMatch | Manage jobs</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -16,38 +16,38 @@
 <!-- Admin Header Bar (Figure 4.9) -->
 <header class="main-header" style="position: sticky; top: 0;">
   <div class="brand-logo" style="padding: 0; border: none;">
-    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administrator Panel</span>
+    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administration</span>
   </div>
   <div style="display: flex; align-items: center; gap: 20px;">
     <a href="/admin" class="admin-overview-link">Overview</a>
-    <a href="/admin/jobs" style="font-weight: 700; color: #a5b4fc; text-decoration: none; border-bottom: 2px solid var(--im-accent); padding-bottom: 4px;">Manage Jobs</a>
-    <a href="/admin/users" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage Users</a>
-    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign Out</button>
+    <a href="/admin/jobs" style="font-weight: 700; color: #a5b4fc; text-decoration: none; border-bottom: 2px solid var(--im-accent); padding-bottom: 4px;">Manage jobs</a>
+    <a href="/admin/users" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage users</a>
+    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign out</button>
   </div>
 </header>
 
 <div id="main-content" class="main-content" style="max-width: 1200px; margin: 0 auto; padding-top: 32px;">
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">OPPORTUNITY MANAGEMENT</span><h1>Connect talent with what’s next.</h1><p>Keep your opportunity directory current, relevant, and ready for the right candidates.</p></div><img src="/frontend/assets/career-5-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">OPPORTUNITY MANAGEMENT</span><h1>Manage job listings.</h1><p>Update descriptions, deadlines, status, and skill requirements.</p></div><img src="/frontend/assets/career-5-640.jpg" width="640" height="360" alt="" /></section>
   <div id="admin-alert" class="alert-toast"></div>
 
   <!-- Page Title & Actions -->
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
     <div>
-      <h2>Job Postings</h2>
-      <p id="active-jobs-count">Loading active listings count…</p>
+      <h2>Job listings</h2>
+      <p id="active-jobs-count">Loading jobs…</p>
     </div>
     <div style="display: flex; gap: 12px; align-items: center;">
-      <input type="text" id="job-search-input" class="form-control" placeholder="Search postings..." style="width: 260px;" />
-      <button id="open-add-job-btn" disabled class="btn btn-primary">+ Add New Job</button>
+      <input type="text" id="job-search-input" class="form-control" placeholder="Search jobs" style="width: 260px;" />
+      <button id="open-add-job-btn" disabled class="btn btn-primary">Create posting</button>
     </div>
   </div>
 
-  <!-- Job Postings Table (Figure 4.9) -->
+  <!-- Job listings Table (Figure 4.9) -->
   <div class="data-table-container">
     <table class="data-table">
       <thead>
         <tr>
-          <th>Job Title</th>
+          <th>Job title</th>
           <th>Company</th>
           <th>Type</th>
           <th>Location</th>
@@ -77,7 +77,7 @@
 <div class="modal-overlay" id="job-form-modal">
   <div class="modal-box" style="max-width: 680px;">
     <div class="card-header">
-      <h3 id="modal-title">Create Job Posting</h3>
+      <h3 id="modal-title">Create posting</h3>
       <button class="btn btn-outline" id="close-job-modal-btn" style="padding: 4px 10px; font-size: 0.8rem;">✕ Close</button>
     </div>
 
@@ -86,18 +86,18 @@
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;" class="responsive-form-grid">
         <div class="form-group">
-          <label class="form-label" for="jobTitle">Job Title *</label>
+          <label class="form-label" for="jobTitle">Job title *</label>
           <input type="text" id="jobTitle" class="form-control" required placeholder="e.g. Software Engineer Intern" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="companyName">Company Name *</label>
+          <label class="form-label" for="companyName">Company name *</label>
           <input type="text" id="companyName" class="form-control" required placeholder="e.g. Petronas Digital Sdn. Bhd." />
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;" class="responsive-form-grid">
         <div class="form-group">
-          <label class="form-label" for="jobTypeSelect">Job Type *</label>
+          <label class="form-label" for="jobTypeSelect">Job type *</label>
           <select id="jobTypeSelect" class="form-control" required>
             <option value="Internship">Internship</option>
             <option value="Full-Time">Full-Time</option>
@@ -123,7 +123,7 @@
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;" class="responsive-form-grid">
         <div class="form-group">
-          <label class="form-label" for="jobDeadline">Application Deadline</label>
+          <label class="form-label" for="jobDeadline">Application deadline</label>
           <input type="date" id="jobDeadline" class="form-control" />
         </div>
         <div class="form-group">
@@ -136,29 +136,29 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="jobDescription">Job Description & Responsibilities *</label>
+        <label class="form-label" for="jobDescription">Job description and responsibilities *</label>
         <textarea id="jobDescription" class="form-control" rows="4" required placeholder="Outline role responsibilities, project scope, and qualifications..."></textarea>
       </div>
 
       <!-- Skill Tagging for Job -->
       <div class="form-group">
-        <label class="form-label">Required / Preferred Skills Tagging</label>
+        <label class="form-label">Required and preferred skills</label>
         <div class="tag-container" id="modal-job-skills-tags" style="margin-bottom: 8px;"></div>
         <div style="display: flex; gap: 10px;">
           <select id="modal-skill-picker" class="form-control">
-            <option value="" disabled selected>Select a skill to attach...</option>
+            <option value="" disabled selected>Select a skill</option>
           </select>
           <select id="modal-skill-req" class="form-control" style="max-width: 140px;">
-            <option value="true">Mandatory</option>
+            <option value="true">Required</option>
             <option value="false">Preferred</option>
           </select>
-          <button type="button" id="modal-add-skill-btn" class="btn btn-secondary">+ Attach</button>
+          <button type="button" id="modal-add-skill-btn" class="btn btn-secondary">Add skill</button>
         </div>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
         <button type="button" class="btn btn-outline" id="cancel-job-modal-btn" style="width: auto;">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="save-job-submit-btn" style="width: auto;">Save Job Posting</button>
+        <button type="submit" class="btn btn-primary" id="save-job-submit-btn" style="width: auto;">Save posting</button>
       </div>
     </form>
   </div>

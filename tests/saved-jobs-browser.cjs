@@ -39,13 +39,13 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   assert.equal(new URL(page.url()).pathname,'/dashboard');
   await page.reload();
   const save=page.locator('[data-save-job="1"]'); await save.waitFor();
-  await save.click(); await page.waitForFunction(()=>document.querySelector('[data-save-job="1"]').textContent.includes('Saved'));
+  await save.click(); await page.waitForFunction(()=>document.querySelector('[data-save-job="1"]').textContent.includes('Remove saved job'));
   assert.equal(await page.evaluate(()=>window.applied||0),0);
-  await page.getByText('View Details',{exact:true}).first().click();
-  assert.match(await page.locator('#modal-save-slot').innerText(),/Saved/);
+  await page.getByText('View details',{exact:true}).first().click();
+  assert.match(await page.locator('#modal-save-slot').innerText(),/Remove saved job/);
   await go('profile'); await page.locator('#saved-jobs-list h3').waitFor();
   assert.match(await page.locator('#saved-jobs-list').innerText(),/Example Company.*Kuala Lumpur/s);
-  await page.getByText('View Details',{exact:true}).click(); await page.locator('dialog').waitFor(); await page.getByRole('button',{name:'Close',exact:true}).click();
+  await page.getByText('View details',{exact:true}).click(); await page.locator('dialog').waitFor(); await page.getByRole('button',{name:'Close',exact:true}).click();
   await go('skill-analysis'); await page.waitForFunction(()=>!document.getElementById('job-selector').disabled);
   assert.deepEqual(await page.locator('#job-selector option').evaluateAll(options=>options.map(o=>o.value)),['','1']);
   await page.selectOption('#job-selector','1'); await page.locator('#analysis-results').waitFor({state:'visible'});
@@ -62,7 +62,7 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   assert.ok(applyBounds.x-saveBounds.x-saveBounds.width<=16);
   await page.screenshot({path:'tmp/skill-analysis-save-actions.png',fullPage:true});
   await page.evaluate(()=>window.failSave=true); await page.locator('[data-save-job="2"]').click();
-  await page.locator('#saved-jobs-message').waitFor(); assert.equal(await page.locator('[data-save-job="2"]').innerText(),'Save Job');
+  await page.locator('#saved-jobs-message').waitFor(); assert.equal(await page.locator('[data-save-job="2"]').innerText(),'Save job');
   await page.evaluate(()=>{window.failSave=false;localStorage.setItem('test-saves','[1,3]');});
   await go('profile'); await page.locator('#saved-jobs-list h3').first().waitFor();
   assert.match(await page.locator('#saved-jobs-list').innerText(),/Closed/);
@@ -78,25 +78,25 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   await page.goto('http://localhost:8084/frontend/pages/skill-analysis.html?job_id=3');
   await page.waitForFunction(()=>document.getElementById('analysis-state').textContent.includes('unavailable'));
   assert.equal(await page.locator('#analysis-results').isVisible(),false);
-  await go('search'); await page.locator('[data-save-job="1"]').waitFor(); assert.match(await page.locator('[data-save-job="1"]').innerText(),/Saved/);
+  await go('search'); await page.locator('[data-save-job="1"]').waitFor(); assert.match(await page.locator('[data-save-job="1"]').innerText(),/Remove saved job/);
   await page.evaluate(()=>localStorage.setItem('fail-save-load','1'));
   await page.goto('http://localhost:8084/frontend/pages/skill-analysis.html?job_id=2');
   await page.locator('#analysis-save-slot button').waitFor();
   assert.equal(await page.locator('#analysis-save-slot button').isEnabled(),true);
-  assert.equal(await page.locator('#analysis-save-slot button').innerText(),'Save Job');
-  assert.match(await page.locator('#saved-jobs-message').innerText(),/temporarily unavailable/);
+  assert.equal(await page.locator('#analysis-save-slot button').innerText(),'Save job');
+  assert.match(await page.locator('#saved-jobs-message').innerText(),/could not be loaded/);
   await page.locator('#analysis-save-slot button').click();
   assert.equal(await page.locator('#analysis-save-slot button').isEnabled(),true);
   await page.evaluate(()=>localStorage.removeItem('fail-save-load'));
   await page.locator('#analysis-save-slot button').click();
-  await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button').textContent.includes('Saved'));
+  await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button').textContent.includes('Remove saved job'));
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-saves')).includes(2)));
-  // Recovery must not turn a Save Job click into an unsave of an existing row.
+  // Recovery must not turn a Save job click into an unsave of an existing row.
   await page.evaluate(()=>localStorage.setItem('fail-save-load','1'));
   await page.reload(); await page.locator('#analysis-save-slot button').waitFor();
   await page.evaluate(()=>localStorage.removeItem('fail-save-load'));
   await page.locator('#analysis-save-slot button').click();
-  await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button').textContent.includes('Saved'));
+  await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button').textContent.includes('Remove saved job'));
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-saves')).includes(2)));
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);

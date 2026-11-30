@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Skill Analysis</title>
+  <title>InternMatch | Skill analysis</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -21,15 +21,15 @@
     </div>
     <ul class="nav-menu">
       <li><a href="/dashboard" class="nav-link"><span>📊</span> Dashboard</a></li>
-      <li><a href="/profile" class="nav-link"><span>👤</span> My Profile</a></li>
-      <li><a href="/skill-analysis" class="nav-link active"><span>📈</span> Skill Analysis</a></li>
-      <li><a href="/jobs" class="nav-link"><span>🔍</span> Search Jobs</a></li>
+      <li><a href="/profile" class="nav-link"><span>👤</span> Profile</a></li>
+      <li><a href="/skill-analysis" class="nav-link active"><span>📈</span> Skill analysis</a></li>
+      <li><a href="/jobs" class="nav-link"><span>🔍</span> Jobs</a></li>
     </ul>
-    <div class="sidebar-tip"><strong>A little progress, every day.</strong>Keep your skills up to date. Your next opportunity starts with you.</div>
+    <div class="sidebar-tip"><strong>Keep your profile current.</strong>Add skills as you learn them, then save your changes.</div>
     <div class="sidebar-user">
-      <div class="user-name" id="sidebar-user-name">Loading...</div>
+      <div class="user-name" id="sidebar-user-name">Loading…</div>
       <div class="user-id" id="sidebar-user-role">Student</div>
-      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign Out</button>
+      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign out</button>
     </div>
   </aside>
 
@@ -37,25 +37,25 @@
   <main class="app-main" id="main-content">
     <header class="main-header">
       <div>
-        <h2>Skill Alignment & Gap Analysis</h2>
+        <h2>Skill analysis</h2>
         <div id="header-job-subtitle" style="font-size: 0.88rem; color: #a5b4fc; font-weight: 500; margin-top: 2px;">Loading position…</div>
       </div>
       <div class="analysis-header-actions" aria-label="Job actions">
         <span id="analysis-save-slot"></span>
-        <button disabled id="header-apply-btn" class="btn btn-primary">Apply to Role →</button>
+        <button disabled id="header-apply-btn" class="btn btn-primary">Submit application</button>
       </div>
     </header>
 
     <div class="main-content">
 <p class="data-notice" role="note">Educational prototype: sample postings are not verified current vacancies. Scores indicate profile compatibility, not hiring probability.</p>
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">TURN INSIGHT INTO PROGRESS</span><h1>Know your strengths. Grow your potential.</h1><p>Understand how you fit, identify your next learning goals, and move forward with a clear plan.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">SKILL COMPARISON</span><h1>Compare your skills with a job.</h1><p>Review matching skills, requirements not in your profile, and learning suggestions.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
       <div id="analysis-alert" class="alert-toast"></div>
 
       <!-- Job Selector if opened directly without query param -->
       <div id="job-select-banner" class="card" style="margin-bottom: 24px; display: none;">
-        <label class="form-label" for="job-selector">Select a Saved Job to Inspect Alignment:</label>
+        <label class="form-label" for="job-selector">Choose a saved job</label>
         <select disabled id="job-selector" class="form-control" style="margin-top: 8px;">
-          <option value="" disabled selected>Choose a job posting...</option>
+          <option value="" disabled selected>Choose a saved job</option>
         </select>
       </div>
 
@@ -69,31 +69,31 @@
         </div>
 
         <div class="analysis-summary-text" id="analysis-summary-text">
-          Loading detailed skill alignment metrics against your profile…
+          Comparing listed skills with your profile…
         </div>
 
         <!-- Academic Explainability Formula Bar -->
         <div class="formula-breakdown-bar">
-          <span style="font-weight: 600; color: var(--im-text-muted);">Explainable Scoring Formula:</span>
-          <span class="formula-tag">50% Required Skills</span>
-          <span class="formula-tag">20% Preferred Skills</span>
-          <span class="formula-tag">Field of Study: unassessed (0/15 points)</span>
-          <span class="formula-tag">15% Career Interests (role title only)</span>
+          <span style="font-weight: 600; color: var(--im-text-muted);">Score breakdown:</span>
+          <span class="formula-tag">Required skills: 50 points</span>
+          <span class="formula-tag">Preferred skills: 20 points</span>
+          <span class="formula-tag">Field of study: unassessed (0/15 points)</span>
+          <span class="formula-tag">Career interests: 15 points (job title only)</span>
         </div>
       </div>
 
       <!-- Split Comparison Board: What You Have vs. What You're Missing -->
       <div class="alignment-grid">
-        <!-- Left: Matched Skills (Matched Skills) -->
+        <!-- Left: Matching skills (Matching skills) -->
         <div class="card alignment-column-card alignment-column-card--matched">
           <div class="column-banner">
             <div>
               <h3 style="color: var(--im-match-text); display: flex; align-items: center; gap: 8px; font-size: 1.18rem;">
-                <span>✓</span> Matched Skills <span id="matched-count-badge" style="font-family: var(--font-mono); font-size: 0.95rem; color: #a7f3d0;">(0)</span>
+                <span>✓</span> Matching skills <span id="matched-count-badge" style="font-family: var(--font-mono); font-size: 0.95rem; color: #a7f3d0;">(0)</span>
               </h3>
-              <p style="font-size: 0.8rem; color: var(--im-text-dim); margin-top: 2px;">Competencies already present in your student profile</p>
+              <p style="font-size: 0.8rem; color: var(--im-text-dim); margin-top: 2px;">Listed job skills included in your profile</p>
             </div>
-            <span class="column-legend-pill legend-matched">In Your Profile</span>
+            <span class="column-legend-pill legend-matched">In your profile</span>
           </div>
 
           <div class="tag-container" id="matched-skills-list" style="flex-direction: column; gap: 10px; flex: 1;">
@@ -101,16 +101,16 @@
           </div>
         </div>
 
-        <!-- Right: Missing Skills (Opportunity Gaps) -->
+        <!-- Right: Missing Skills (Skills to review) -->
         <div class="card alignment-column-card alignment-column-card--missing">
           <div class="column-banner">
             <div>
               <h3 style="color: var(--im-gap-text); display: flex; align-items: center; gap: 8px; font-size: 1.18rem;">
-                <span>⚡</span> Opportunity Gaps <span id="missing-count-badge" style="font-family: var(--font-mono); font-size: 0.95rem; color: #fde68a;">(0)</span>
+                <span>⚡</span> Skills to review <span id="missing-count-badge" style="font-family: var(--font-mono); font-size: 0.95rem; color: #fde68a;">(0)</span>
               </h3>
-              <p style="font-size: 0.8rem; color: var(--im-text-dim); margin-top: 2px;">Required & preferred skills you can acquire</p>
+              <p style="font-size: 0.8rem; color: var(--im-text-dim); margin-top: 2px;">Required and preferred skills not in your profile</p>
             </div>
-            <span class="column-legend-pill legend-missing">Bridgeable Gap</span>
+            <span class="column-legend-pill legend-missing">Not in your profile</span>
           </div>
 
           <div class="tag-container" id="missing-skills-list" style="flex-direction: column; gap: 10px; flex: 1;">
@@ -123,11 +123,11 @@
       <div class="card" style="border-left: 4px solid var(--im-gap); background: linear-gradient(180deg, #151e30 0%, var(--im-surface) 100%);">
         <div class="card-header">
           <div>
-            <h3 style="font-size: 1.25rem;">Actionable Learning Roadmaps</h3>
-            <p style="font-size: 0.85rem; color: var(--im-text-muted); margin-top: 4px;">Structured learning pathways, recommended practice projects, and suggested practice durations to bridge identified gaps.</p>
+            <h3 style="font-size: 1.25rem;">Learning suggestions</h3>
+            <p style="font-size: 0.85rem; color: var(--im-text-muted); margin-top: 4px;">Explore practice ideas for skills not in your profile. Suggested times are estimates, not guarantees.</p>
           </div>
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--im-gap-text); background: rgba(245, 158, 11, 0.1); border: 1px solid var(--im-gap-line); padding: 4px 10px; border-radius: var(--radius-full);">
-            Step-by-Step Guidance
+            Practice ideas
           </span>
         </div>
         <div id="guidance-container">
@@ -138,10 +138,11 @@
       <!-- Bottom Ready to Apply Banner -->
       <div class="card" style="background: linear-gradient(135deg, #141c2d 0%, #1b253b 100%); border: 1px solid #2a3a52; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 28px 32px;">
         <div>
-          <h4 style="font-size: 1.2rem; margin-bottom: 4px; color: #ffffff;">Ready to take the next step?</h4>
-          <p id="bottom-deadline-text" style="color: #94a3b8; font-size: 0.92rem;">Application deadline closing soon.</p>
+          <h4 style="font-size: 1.2rem; margin-bottom: 4px; color: #ffffff;">Record an application?</h4>
+          <p>Applications are recorded in InternMatch and are not sent to employers. Check the employer’s application process separately.</p>
+          <p id="bottom-deadline-text" style="color: #94a3b8; font-size: 0.92rem;">Select a job to see its deadline.</p>
         </div>
-        <button disabled id="bottom-apply-btn" class="btn btn-primary" style="width: auto; padding: 12px 32px; font-size: 0.95rem;">Submit Application →</button>
+        <button disabled id="bottom-apply-btn" class="btn btn-primary" style="width: auto; padding: 12px 32px; font-size: 0.95rem;">Submit application</button>
       </div>
 
       </div>

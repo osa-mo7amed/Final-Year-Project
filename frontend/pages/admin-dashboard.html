@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Admin Overview</title>
+  <title>InternMatch | Admin dashboard</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -16,18 +16,18 @@
 <!-- Admin Header Bar -->
 <header class="main-header" style="position: sticky; top: 0;">
   <div class="brand-logo" style="padding: 0; border: none;">
-    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administrator Panel</span>
+    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administration</span>
   </div>
   <div style="display: flex; align-items: center; gap: 20px;">
     <a href="/admin" style="font-weight: 700; color: #a5b4fc; text-decoration: none; border-bottom: 2px solid var(--im-accent); padding-bottom: 4px;">Overview</a>
-    <a href="/admin/jobs" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage Jobs</a>
-    <a href="/admin/users" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage Users</a>
-    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign Out</button>
+    <a href="/admin/jobs" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage jobs</a>
+    <a href="/admin/users" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage users</a>
+    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign out</button>
   </div>
 </header>
 
 <div id="main-content" class="main-content" style="max-width: 1100px; margin: 0 auto; padding-top: 36px;">
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR PLATFORM AT A GLANCE</span><h1>Create space for new possibilities.</h1><p>Manage opportunities and support the students taking their next career step.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR PLATFORM AT A GLANCE</span><h1>Manage InternMatch.</h1><p>Maintain job listings and manage user accounts.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
   
   <!-- Status Verification Alert (Figure 4.3 / TC-2.2 Proof) -->
   <div class="alert-toast alert-toast--success is-visible" style="margin-bottom: 24px;">
@@ -36,50 +36,50 @@
 
   <!-- Welcome Card -->
   <div class="card" style="margin-bottom: 32px; padding: 28px 32px;">
-    <span class="tag-chip" style="font-weight: 700; color: var(--im-gap-text); margin-bottom: 12px; display: inline-block;">Administrator Session</span>
-    <h2 id="welcome-msg" style="margin-bottom: 8px;">Loading Administrator Profile…</h2>
+    <span class="tag-chip" style="font-weight: 700; color: var(--im-gap-text); margin-bottom: 12px; display: inline-block;">Administrator</span>
+    <h2 id="welcome-msg" style="margin-bottom: 8px;">Loading your account…</h2>
     <p style="color: var(--im-text-muted); font-size: 0.95rem;">
-      You have administrative authorization to curate job postings, manage student competencies, and supervise user accounts.
+      Create and edit job listings, update user roles, and manage account access.
     </p>
   </div>
 
   <!-- Admin Modules Quick Links (Figure 4.9 & 4.10) -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 32px;">
     
-    <!-- Module 1: Manage Jobs -->
+    <!-- Module 1: Manage jobs -->
     <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div style="font-size: 1.5rem; margin-bottom: 12px;">💼</div>
-        <h3 style="margin-bottom: 8px;">Job Postings Management</h3>
+        <h3 style="margin-bottom: 8px;">Job listings</h3>
         <p style="color: var(--im-text-muted); font-size: 0.88rem; margin-bottom: 20px;">
-          Create, edit, toggle active status, and attach required vs preferred technical and soft skill tags.
+          Create, edit, or archive listings and add required and preferred skills.
         </p>
       </div>
-      <a href="/admin/jobs" class="btn btn-primary">Go to Manage Jobs →</a>
+      <a href="/admin/jobs" class="btn btn-primary">Manage jobs</a>
     </div>
 
-    <!-- Module 2: Manage Users -->
+    <!-- Module 2: Manage users -->
     <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div style="font-size: 1.5rem; margin-bottom: 12px;">👥</div>
-        <h3 style="margin-bottom: 8px;">User Accounts & Moderation</h3>
+        <h3 style="margin-bottom: 8px;">User accounts</h3>
         <p style="color: var(--im-text-muted); font-size: 0.88rem; margin-bottom: 20px;">
-          View directory, modify system roles (Student, Graduate, Admin), and activate/deactivate user accounts.
+          View users, update roles, and activate or deactivate accounts.
         </p>
       </div>
-      <a href="/admin/users" class="btn btn-primary">Go to Manage Users →</a>
+      <a href="/admin/users" class="btn btn-primary">Manage users</a>
     </div>
 
     <!-- Module 3: Evaluation Suite -->
     <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div style="font-size: 1.5rem; margin-bottom: 12px;">📊</div>
-        <h3 style="margin-bottom: 8px;">Recommendation Evaluation</h3>
+        <h3 style="margin-bottom: 8px;">Recommendation evaluation</h3>
         <p style="color: var(--im-text-muted); font-size: 0.88rem; margin-bottom: 20px;">
           View saved test results for recommendation quality using synthetic student profiles and jobs. These results do not measure live recommendations.
         </p>
       </div>
-      <a href="/evaluation" class="btn btn-secondary">View Test Results →</a>
+      <a href="/evaluation" class="btn btn-secondary">View test results</a>
     </div>
 
   </div>

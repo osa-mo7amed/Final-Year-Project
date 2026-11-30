@@ -34,7 +34,7 @@ async function loadUserData() {
     .single();
 
   if (!error && userRow) {
-    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Student User';
+    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Your account';
     document.getElementById('sidebar-user-role').textContent = userRow.role || 'Student';
   }
 }
@@ -83,7 +83,7 @@ async function loadSkillsFilter() {
 }
 
 // ----------------------------------------------------------------------------
-// 3. Fetch All Active Job Postings
+// 3. Fetch All Active Job listings
 // ----------------------------------------------------------------------------
 async function fetchAllJobs() {
   jobsLoaded = false;
@@ -97,18 +97,18 @@ async function fetchAllJobs() {
     allJobs = [];
     const container = document.getElementById('search-results-container');
     const message = document.createElement('p');
-    message.textContent = err.message;
+    message.textContent = 'Jobs could not be loaded. Try again.';
     const retry = document.createElement('button');
     retry.id = 'retry-search-btn';
     retry.className = 'btn btn-outline';
-    retry.textContent = 'Retry loading listings';
+    retry.textContent = 'Try again';
     retry.addEventListener('click', async () => {
       retry.disabled = true;
       await fetchAllJobs();
     });
     container.replaceChildren(message, retry);
     document.getElementById('available-count-badge').textContent = 'Unavailable';
-    showToast(err.message,'error');
+    showToast('Jobs could not be loaded. Try again.','error');
   }
 }
 
@@ -145,7 +145,7 @@ function applyFiltersAndRender() {
       return false;
     }
 
-    // 3. Job Type filter
+    // 3. Job type filter
     if (selectedJobTypes.length > 0 && !selectedJobTypes.includes(job.job_type)) {
       return false;
     }
@@ -183,9 +183,9 @@ function renderJobResults(jobs) {
   if (jobs.length === 0) {
     container.innerHTML = `
       <div class="card" style="text-align: center; padding: 48px;">
-        <h3 style="margin-bottom: 8px;">No Listings Match Your Filters</h3>
+        <h3 style="margin-bottom: 8px;">No jobs match your filters</h3>
         <p style="margin-bottom: 16px;">Try adjusting your keyword search, selecting different job types, or clearing skill filters.</p>
-        <button id="clear-all-btn" class="btn btn-outline" style="width: auto;">Reset All Filters</button>
+        <button id="clear-all-btn" class="btn btn-outline" style="width: auto;">Clear filters</button>
       </div>
     `;
     document.getElementById('clear-all-btn')?.addEventListener('click', resetFilters);
@@ -229,7 +229,7 @@ function renderJobResults(jobs) {
           </div>
 
           <div style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 8px;">
-            ${escapeHtml(job.job_type)} · Closes ${deadlineText}
+            ${escapeHtml(job.job_type)} · Deadline: ${deadlineText}
           </div>
 
           <div class="tag-container" style="margin-bottom: 12px;">
@@ -246,8 +246,8 @@ function renderJobResults(jobs) {
     const actions = card.querySelector('a').parentElement;
     actions.className = 'saved-job-actions';
     actions.prepend(SavedJobs.button(job.job_posting_id));
-    card.querySelector('a').textContent = 'Skill Analysis';
-    const details = document.createElement('button'); details.className = 'btn btn-outline'; details.textContent = 'View Details';
+    card.querySelector('a').textContent = 'View skill analysis';
+    const details = document.createElement('button'); details.className = 'btn btn-outline'; details.textContent = 'View details';
     details.onclick = () => SavedJobs.details(job); actions.append(details);
     container.appendChild(card);
   });

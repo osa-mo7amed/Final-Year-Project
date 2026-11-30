@@ -1,6 +1,6 @@
 // ============================================================================
-// InternMatch — Admin User Management Controller (admin-users.js)
-// Implements FR-8 / UC-08: Administrator User Accounts & Role Management
+// InternMatch — Admin Manage users Controller (admin-users.js)
+// Implements FR-8 / UC-08: Administrator User accounts & Role Management
 // ============================================================================
 
 let currentAdminId = null;
@@ -34,7 +34,7 @@ async function fetchAdminUsers() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    showToast(`Failed to load users: ${error.message}`, 'error');
+    showToast('Users could not be loaded. Reload the page to try again.', 'error');
     return;
   }
 
@@ -74,7 +74,7 @@ function renderUsersTable() {
   const paginated = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
   if (paginated.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">No user accounts found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">No users found. Clear your search or create an account.</td></tr>`;
   } else {
     paginated.forEach(user => {
       const tr = document.createElement('tr');
@@ -182,13 +182,13 @@ async function handleSaveUserSubmit(event) {
     .rpc('admin_update_user',{p_user_id:userId,p_name:fullName,p_role:role,p_status:status});
 
   saveBtn.disabled = false;
-  saveBtn.textContent = 'Save Changes';
+  saveBtn.textContent = 'Save changes';
 
   if (error) {
-    showToast(`Update failed: ${error.message}`, 'error');
+    showToast('The account could not be updated. Check the fields and try again.', 'error');
   } else {
     document.getElementById('user-edit-modal').classList.remove('is-open');
-    showToast('User account updated successfully!', 'success');
+    showToast('User account updated.', 'success');
     await fetchAdminUsers();
   }
 }
@@ -205,7 +205,7 @@ async function handleToggleStatus(userId, currentStatus) {
     .rpc('admin_update_user',{p_user_id:userId,p_name:allUsers.find(u=>u.id===userId).full_name,p_role:allUsers.find(u=>u.id===userId).role,p_status:nextStatus});
 
   if (error) {
-    showToast(`Status update failed: ${error.message}`, 'error');
+    showToast('Account status could not be updated. Reload the page and try again.', 'error');
   } else {
     showToast(`User status changed to ${nextStatus}.`, 'success');
     await fetchAdminUsers();

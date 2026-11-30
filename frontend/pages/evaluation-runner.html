@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Recommendation Evaluation</title>
+  <title>InternMatch | Recommendation evaluation</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -49,19 +49,19 @@
 
 <header class="main-header">
   <div class="brand-logo" style="padding:0; border:none;">
-    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size:0.85rem; color:var(--cyan); font-weight:600;">/ Recommendation Evaluation</span>
+    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size:0.85rem; color:var(--cyan); font-weight:600;">/ Recommendation evaluation</span>
   </div>
   <div>
-    <button id="run-eval-btn" class="btn btn-primary" style="width:auto;">Load Saved Synthetic Results</button>
+    <button id="run-eval-btn" class="btn btn-primary" style="width:auto;">Load saved results</button>
   </div>
 </header>
 
 <div id="main-content" class="main-content" style="max-width: 1200px; margin: 0 auto; padding-top: 32px;">
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">SAVED TEST RESULTS</span><h1>Review recommendation test results.</h1><p>Explore recorded results from synthetic test scenarios. This page does not run live benchmarks or assess current users and vacancies.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">SAVED TEST RESULTS</span><h1>Review recommendation test results.</h1><p>Explore recorded results from synthetic test scenarios. These results are not independent validation. This page does not run live benchmarks or assess current users and jobs.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
   <div class="eval-card">
-    <h2>Synthetic Regression Results — Not Independent Validation</h2>
+    <h2>Synthetic test results</h2>
     <p style="margin-top: 6px;">
-      Saved results from the production SQL scorer run locally across 10 standardized student archetypes and a 12-job corpus to compute <strong>Precision@K</strong>, <strong>Recall@K</strong>, <strong>Mean Average Precision (MAP)</strong>, and <strong>Local SQL Time</strong>.
+      Saved results from the production SQL scorer run locally across 10 sample profiles and 12 sample jobs to compute <strong>Precision@K</strong>, <strong>Recall@K</strong>, <strong>Mean Average Precision (MAP)</strong>, and <strong>Local SQL Time</strong>.
     </p>
 
     <dl style="margin-top: 16px;">
@@ -69,6 +69,8 @@
       <dd>The proportion of the top K recommendations labelled relevant in the test dataset.</dd>
       <dt><strong>Recall@K</strong></dt>
       <dd>The proportion of all relevant test jobs found among the top K recommendations.</dd>
+      <dt><strong>F1 score</strong></dt>
+      <dd>A combined measure of precision and recall for this test dataset.</dd>
       <dt><strong>Mean Average Precision (MAP)</strong></dt>
       <dd>Average ranking quality across the test profiles, rewarding relevant jobs appearing earlier.</dd>
     </dl>
@@ -91,7 +93,7 @@
         <div class="metric-value" id="val-f1">--%</div>
       </div>
       <div class="metric-box">
-        <div class="metric-title">Mean Avg Precision</div>
+        <div class="metric-title">Mean average precision</div>
         <div class="metric-value" id="val-map">--%</div>
       </div>
       <div class="metric-box">
@@ -107,18 +109,18 @@
       <thead>
         <tr>
           <th>ID</th>
-          <th>Student Archetype</th>
-          <th>Top-3 Match Scores</th>
+          <th>Test profile</th>
+          <th>Top 3 compatibility scores</th>
           <th>Precision@3</th>
           <th>Precision@5</th>
           <th>Recall@5</th>
-          <th>AP</th>
+          <th>Average precision</th>
           <th>Local SQL Time</th>
         </tr>
       </thead>
       <tbody id="eval-table-body">
         <tr>
-          <td colspan="8" style="text-align:center; padding: 24px; color: var(--text-muted);">Click "Load Saved Synthetic Results" to view the recorded local run.</td>
+          <td colspan="8" style="text-align:center; padding: 24px; color: var(--text-muted);">Select Load saved results to view the recorded test run.</td>
         </tr>
       </tbody>
     </table>

@@ -1,6 +1,6 @@
 // ============================================================================
 // InternMatch — Admin Job Management Controller (admin-jobs.js)
-// Implements FR-7 / UC-07: Administrator Job Postings Management
+// Implements FR-7 / UC-07: Administrator Job listings
 // ============================================================================
 
 let currentAdminId = null;
@@ -33,7 +33,7 @@ async function loadMasterSkills() {
   if (!error && data) {
     masterSkills = data;
     const picker = document.getElementById('modal-skill-picker');
-    picker.innerHTML = '<option value="" disabled selected>Select a skill to attach...</option>';
+    picker.innerHTML = '<option value="" disabled selected>Select a skill</option>';
     data.forEach(s => {
       const opt = document.createElement('option');
       opt.value = s.skill_id;
@@ -44,7 +44,7 @@ async function loadMasterSkills() {
 }
 
 // ----------------------------------------------------------------------------
-// 2. Fetch Job Postings from Supabase
+// 2. Fetch Job listings from Supabase
 // ----------------------------------------------------------------------------
 async function fetchAdminJobs() {
   const { data, error } = await supabaseClient
@@ -70,7 +70,7 @@ async function fetchAdminJobs() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    showToast(`Error loading postings: ${error.message}`, 'error');
+    showToast('Jobs could not be loaded. Reload the page to try again.', 'error');
     return;
   }
 
@@ -104,7 +104,7 @@ function renderJobsTable() {
   const paginated = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
   if (paginated.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">No job postings found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">No jobs found. Clear your search or create a posting.</td></tr>`;
   } else {
     paginated.forEach(job => {
       const tr = document.createElement('tr');
@@ -176,7 +176,7 @@ function openJobModal(job = null) {
   modalAttachedSkills = [];
 
   if (job) {
-    modalTitle.textContent = 'Edit Job Posting';
+    modalTitle.textContent = 'Edit posting';
     document.getElementById('crud-job-id').value = job.job_posting_id;
     document.getElementById('jobTitle').value = job.title;
     document.getElementById('companyName').value = job.company;
@@ -198,7 +198,7 @@ function openJobModal(job = null) {
       }
     });
   } else {
-    modalTitle.textContent = 'Create New Job Posting';
+    modalTitle.textContent = 'Create posting';
     document.getElementById('crud-job-id').value = '';
     document.getElementById('jobStatusSelect').value = 'Active';
     document.getElementById('jobTypeSelect').value = 'Internship';
@@ -212,7 +212,7 @@ function renderModalSkillTags() {
   const container = document.getElementById('modal-job-skills-tags');
   container.innerHTML = '';
   if (modalAttachedSkills.length === 0) {
-    container.innerHTML = '<span style="font-size:0.82rem; color:var(--text-dim);">No skills attached yet. Attach skills to drive recommendations.</span>';
+    container.innerHTML = '<span style="font-size:0.82rem; color:var(--text-dim);">No skills added. Select a skill and choose whether it is required or preferred.</span>';
     return;
   }
 
@@ -249,10 +249,10 @@ async function handleSaveJobSubmit(event) {
       p_skills:modalAttachedSkills.map(s=>({skill_id:s.skill_id,is_required:s.is_required}))});
     if(error) throw error;
     document.getElementById('job-form-modal').classList.remove('is-open');
-    showToast('Job and skills saved successfully.','success');
+    showToast('Job listing and skills saved.','success');
     await fetchAdminJobs();
-  } catch(err) {showToast('Job could not be saved. Check the fields and retry.','error');}
-  finally {submitBtn.disabled=false;submitBtn.textContent='Save Job Posting';}
+  } catch(err) {showToast('Job could not be saved. Check the fields and try again.','error');}
+  finally {submitBtn.disabled=false;submitBtn.textContent='Save posting';}
 }
 
 async function handleDeleteJob(jobId) {
@@ -262,7 +262,7 @@ async function handleDeleteJob(jobId) {
     .rpc('archive_job',{p_job_id:jobId});
 
   if (error) {
-    showToast(`Archive failed: ${error.message}`, 'error');
+    showToast('The job could not be archived. Reload the page and try again.', 'error');
   } else {
     showToast('Job posting archived.', 'success');
     await fetchAdminJobs();

@@ -17,6 +17,7 @@ function mockSDK(){
       if(table==='skills')data=skills;
       if(table==='profile_skills')data=[{skill_id:1,skills:skills[0]}];
       if(table==='job_postings')data=[job];
+      if(table==='saved_jobs')data=[{job_posting_id:job.job_posting_id,job_postings:job}];
       if(table==='applications'&&action==='insert'){if(window.__applied)error={code:'23505',message:'duplicate'};else window.__applied=true;}
       resolve({data:chain.one?data[0]:data,error});
     }};return chain;},
@@ -34,14 +35,14 @@ function mockSDK(){
   const browser=await playwright.chromium.launch({channel:'msedge',headless:true});const report=[];
   try{
     for(const width of [1440,390]){
-      const context=await browser.newContext({viewport:{width,height:900}});
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
       await context.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'text/javascript',body:`(${mockSDK.toString()})()`}));
       for(const name of ['index','login','register','reset-password','profile','dashboard','search','skill-analysis','admin-dashboard','admin-jobs','admin-users','evaluation-runner']){
         const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-        await page.addInitScript(role=>{window.__role=role;},name.startsWith('admin')?'Admin':'Student');
+        await page.addInitScript(({role,anonymous})=>{window.__role=role;window.__anonymous=anonymous;},{role:name.startsWith('admin')?'Admin':'Student',anonymous:['index','login','register','reset-password'].includes(name)});
         await page.goto('http://127.0.0.1:8081/'+(name==='index'?'index.html':`frontend/pages/${name}.html`));
         await page.waitForTimeout(300);
-        if(name==='dashboard'){await page.locator('.view-details-btn').click();await page.locator('#modal-apply-btn').click();assert.match(await page.locator('#dashboard-alert').innerText(),/successfully/);await page.locator('#close-modal-btn').click();}
+        if(name==='dashboard'){await page.locator('.view-details-btn').click();await page.locator('#modal-apply-btn').click();assert.match(await page.locator('#dashboard-alert').innerText(),/Application recorded in InternMatch/);await page.locator('#close-modal-btn').click();}
         if(name==='profile'){await page.locator('#institution').fill('Persisted University');await page.locator('#save-profile-btn').click();await page.reload();await page.waitForTimeout(100);assert.equal(await page.locator('#institution').inputValue(),'Persisted University');}
         if(name==='search'){
           await page.locator('#search-input').fill('Python');await page.locator('#industry-filter').selectOption('Information Technology');
@@ -51,19 +52,19 @@ function mockSDK(){
           assert.equal(await page.locator('.job-card').count(),0,'Preferred skills must not satisfy required-skill filters');
           await page.locator('#clear-all-btn').click();
           await page.locator('#search-input').fill('no-such-posting');await page.locator('#search-btn').click();
-          assert.match(await page.locator('#search-results-container').innerText(),/No Listings/);await page.locator('#clear-all-btn').click();assert.equal(await page.locator('.job-card').count(),1);
+          assert.match(await page.locator('#search-results-container').innerText(),/No jobs match your filters/);await page.locator('#clear-all-btn').click();assert.equal(await page.locator('.job-card').count(),1);
         }
-        if(name==='skill-analysis'){assert.match(await page.locator('#analysis-summary-text').innerText(),/65\/100/);assert.match(await page.locator('#guidance-container').innerText(),/Practice explaining/);}
+        if(name==='skill-analysis'){await page.selectOption('#job-selector','1');await page.waitForFunction(()=>!document.getElementById('analysis-results').hidden);assert.match(await page.locator('#analysis-summary-text').innerText(),/65\/100/);assert.match(await page.locator('#guidance-container').innerText(),/Practice explaining/);}
         if(name==='admin-jobs'){
           await page.locator('#open-add-job-btn').click();await page.locator('#jobTitle').fill('Synthetic test');await page.locator('#companyName').fill('Example');
           await page.locator('#jobLocation').fill('Remote');await page.locator('#jobDescription').fill('Synthetic description');await page.locator('#jobDeadline').fill('2099-12-31');
           await page.locator('#modal-skill-picker').selectOption({label:'Python (Technical)'});await page.locator('#modal-add-skill-btn').click();
-          await page.locator('#save-job-submit-btn').click();assert.match(await page.locator('#admin-alert').innerText(),/saved successfully/);
+          await page.locator('#save-job-submit-btn').click();assert.match(await page.locator('#admin-alert').innerText(),/Job listing and skills saved/);
         }
         if(name==='evaluation-runner'){await page.locator('#run-eval-btn').click();await page.waitForFunction(()=>document.getElementById('val-p5').textContent==='58.0%');}
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
         await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});
-        await page.screenshot({path:`${out}/${name}-${width}.png`,fullPage:true});
+        await page.screenshot({path:`${out}/${name}-${width}.png`,fullPage:true,animations:'disabled'});
         report.push({page:name,width,errors,overflow});await page.close();
       }
       await context.close();

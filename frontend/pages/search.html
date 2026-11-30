@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Explore Opportunities</title>
+  <title>InternMatch | Search jobs</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -21,15 +21,15 @@
     </div>
     <ul class="nav-menu">
       <li><a href="/dashboard" class="nav-link"><span>📊</span> Dashboard</a></li>
-      <li><a href="/profile" class="nav-link"><span>👤</span> My Profile</a></li>
-      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill Analysis</a></li>
-      <li><a href="/jobs" class="nav-link active"><span>🔍</span> Search Jobs</a></li>
+      <li><a href="/profile" class="nav-link"><span>👤</span> Profile</a></li>
+      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill analysis</a></li>
+      <li><a href="/jobs" class="nav-link active"><span>🔍</span> Jobs</a></li>
     </ul>
-    <div class="sidebar-tip"><strong>A little progress, every day.</strong>Keep your skills up to date. Your next opportunity starts with you.</div>
+    <div class="sidebar-tip"><strong>Keep your profile current.</strong>Add skills as you learn them, then save your changes.</div>
     <div class="sidebar-user">
-      <div class="user-name" id="sidebar-user-name">Loading...</div>
+      <div class="user-name" id="sidebar-user-name">Loading…</div>
       <div class="user-id" id="sidebar-user-role">Student</div>
-      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign Out</button>
+      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign out</button>
     </div>
   </aside>
 
@@ -37,7 +37,7 @@
   <main class="app-main" id="main-content">
     <header class="main-header">
       <div>
-        <h2>Search & Explore Listings</h2>
+        <h2>Search jobs</h2>
         <span style="font-size: 0.82rem; color: var(--im-text-dim);">Browse active internships and entry-level positions</span>
       </div>
       <span id="available-count-badge" style="font-family: var(--font-mono); font-size: 0.84rem; color: #a5b4fc; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); padding: 5px 14px; border-radius: var(--radius-full);">
@@ -47,7 +47,7 @@
 
     <div class="main-content" style="max-width: 1240px;">
 <p class="data-notice" role="note">Educational prototype: sample postings are not verified current vacancies. Scores indicate profile compatibility, not hiring probability.</p>
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">EXPLORE WHAT’S NEXT</span><h1>Find a role. Discover your direction.</h1><p>From your first internship to your first full-time role, explore opportunities that move you forward.</p></div><img src="/frontend/assets/career-5-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">JOB SEARCH</span><h1>Explore internships and graduate jobs.</h1><p>Search by keyword, location, job type, or required skills.</p></div><img src="/frontend/assets/career-5-640.jpg" width="640" height="360" alt="" /></section>
       <div id="search-alert" class="alert-toast"></div>
 
       <div class="search-layout">
@@ -60,9 +60,9 @@
 
           <!-- Industry Filter -->
           <div class="filter-section">
-            <label class="filter-title" for="industry-filter" style="display: block;">Industry Sector</label>
+            <label class="filter-title" for="industry-filter" style="display: block;">Industry</label>
             <select id="industry-filter" class="form-control">
-              <option value="">All Industries</option>
+              <option value="">All industries</option>
               <option value="Information Technology">Information Technology</option>
               <option value="Telecommunications">Telecommunications</option>
               <option value="Banking & Finance">Banking & Finance</option>
@@ -72,15 +72,15 @@
             </select>
           </div>
 
-          <!-- Job Type Filter -->
+          <!-- Job type Filter -->
           <div class="filter-section">
-            <div class="filter-title">Placement Type</div>
+            <div class="filter-title">Job type</div>
             <div class="filter-checkbox-group">
               <label class="filter-checkbox-label">
                 <input type="checkbox" name="jobType" value="Internship" checked /> Internship
               </label>
               <label class="filter-checkbox-label">
-                <input type="checkbox" name="jobType" value="Full-Time" /> Full-Time (Fresh Grad)
+                <input type="checkbox" name="jobType" value="Full-Time" /> Full-Time
               </label>
               <label class="filter-checkbox-label">
                 <input type="checkbox" name="jobType" value="Part-Time" /> Part-Time
@@ -90,9 +90,9 @@
 
           <!-- Location Filter -->
           <div class="filter-section">
-            <label class="filter-title" for="location-filter" style="display: block;">Location / Mode</label>
+            <label class="filter-title" for="location-filter" style="display: block;">Location or remote work</label>
             <select id="location-filter" class="form-control">
-              <option value="">All Locations</option>
+              <option value="">All locations</option>
               <option value="Kuala Lumpur">Kuala Lumpur</option>
               <option value="Selangor">Selangor</option>
               <option value="Penang">Penang</option>
@@ -103,20 +103,20 @@
 
           <!-- Required Skills Filter -->
           <div class="filter-section">
-            <div class="filter-title">Filter by Required Skills</div>
+            <div class="filter-title">Required skills</div>
             <div class="filter-checkbox-group" id="skills-filter-group" style="max-height: 200px; overflow-y: auto; padding-right: 4px;">
               <!-- Populated dynamically with skill checkboxes -->
             </div>
           </div>
 
-          <button id="apply-filters-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 11px;">Apply Active Filters</button>
+          <button id="apply-filters-btn" class="btn btn-primary" style="width: 100%; margin-top: 14px; padding: 11px;">Apply filters</button>
         </aside>
 
         <!-- Search Input & Results Feed -->
         <div>
           <!-- Search Bar -->
           <div style="display: flex; gap: 12px; margin-bottom: 24px;">
-            <input type="text" id="search-input" class="form-control" placeholder="Search by role title, hiring company, or keywords..." style="padding: 13px 18px; font-size: 0.95rem;" />
+            <input type="text" id="search-input" class="form-control" placeholder="Search job titles, companies, or skills" style="padding: 13px 18px; font-size: 0.95rem;" />
             <button id="search-btn" class="btn btn-primary" style="width: auto; padding: 13px 30px; font-size: 0.95rem;">Search</button>
           </div>
 

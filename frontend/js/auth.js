@@ -19,7 +19,7 @@ function setLoading(btn, isLoading, label) {
   btn.textContent = isLoading ? 'Please wait…' : label;
 }
 
-const AUTH_CONNECTION_MESSAGE = 'The account service could not be reached. Check your internet connection and try again. If this continues, contact the administrator.';
+const AUTH_CONNECTION_MESSAGE = 'The account service could not be reached. Check your internet connection and try again. Try again later if the problem continues.';
 
 function isAuthConnectionError(error) {
   return error?.name === 'AuthRetryableFetchError' ||
@@ -50,19 +50,19 @@ async function handleRegister(event) {
     return showAlert(alertBox, 'Please enter your full name.', 'error');
   }
   if (/[<>]/.test(fullName)) {
-    return showAlert(alertBox, 'Full name cannot contain HTML or script characters (<, >).', 'error');
+    return showAlert(alertBox, 'Enter your name without < or > characters.', 'error');
   }
   if (!fieldOfStudy || /[<>]/.test(fieldOfStudy)) {
-    return showAlert(alertBox, 'Field of study cannot contain HTML or script characters.', 'error');
+    return showAlert(alertBox, 'Enter your field of study without < or > characters.', 'error');
   }
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return showAlert(alertBox, 'Please enter a valid university or personal email address.', 'error');
   }
   if (password.length < 8) {
-    return showAlert(alertBox, 'Password must be at least 8 characters in length.', 'error');
+    return showAlert(alertBox, 'Use at least 8 characters for your password.', 'error');
   }
   if (password !== confirmPassword) {
-    return showAlert(alertBox, 'Passwords do not match.', 'error');
+    return showAlert(alertBox, 'Passwords do not match. Enter the same password in both fields.', 'error');
   }
   if (!['Student','Graduate'].includes(role)) {
     return showAlert(alertBox, 'Please select your current academic status.', 'error');
@@ -84,7 +84,7 @@ async function handleRegister(event) {
     }
   });
 
-  setLoading(submitBtn, false, 'Create Account →');
+  setLoading(submitBtn, false, 'Create account');
 
   if (error) {
     if (isAuthConnectionError(error)) {
@@ -93,7 +93,7 @@ async function handleRegister(event) {
     if (error.message.toLowerCase().includes('already registered') || error.message.toLowerCase().includes('user already exists')) {
       return showAlert(alertBox, 'This email is already registered. Please sign in instead.', 'error');
     }
-    return showAlert(alertBox, `Registration failed: ${error.message}`, 'error');
+    return showAlert(alertBox, 'Your account could not be created. Check your details and try again later.', 'error');
   }
 
   // Supabase email enumeration defense: if the email already exists,
@@ -102,14 +102,14 @@ async function handleRegister(event) {
     return showAlert(alertBox, 'This email is already registered. Please sign in instead.', 'error');
   }
 
-  showAlert(alertBox, 'Account created successfully! Check your email to verify your account, then sign in.', 'success');
+  showAlert(alertBox, data.session ? 'Account created. You can now sign in.' : 'Registration submitted. Check your email for a verification link before signing in.', 'success');
   form.reset();
   setTimeout(() => {
     window.location.href = '/login';
   }, 2500);
   } catch (err) {
     showAlert(alertBox, AUTH_CONNECTION_MESSAGE);
-  } finally { setLoading(submitBtn, false, 'Create Account'); }
+  } finally { setLoading(submitBtn, false, 'Create account'); }
 
 }
 
@@ -138,11 +138,11 @@ async function handleLogin(event) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
   if (error) {
-    setLoading(submitBtn, false, 'Sign In →');
+    setLoading(submitBtn, false, 'Sign in');
     if (isAuthConnectionError(error)) {
       return showAlert(alertBox, AUTH_CONNECTION_MESSAGE, 'error');
     }
-    return showAlert(alertBox, 'Incorrect email or password. Please verify your credentials and try again.', 'error');
+    return showAlert(alertBox, 'Unable to sign in. Check your email and password, and verify your email if needed.', 'error');
   }
 
   // Fetch role and account status
@@ -157,15 +157,15 @@ async function handleLogin(event) {
   }
   if (!userRow) {
     await supabaseClient.auth.signOut({scope:'local'});
-    setLoading(submitBtn, false, 'Sign In');
-    return showAlert(alertBox, 'Account details could not be loaded. Please retry or contact the administrator.');
+    setLoading(submitBtn, false, 'Sign in');
+    return showAlert(alertBox, 'Your account details could not be loaded. Try signing in again.');
   }
 
-  setLoading(submitBtn, false, 'Sign In →');
+  setLoading(submitBtn, false, 'Sign in');
 
   if (userRow.account_status !== 'Active' || !resolveEffectiveRole(userRow)) {
     await supabaseClient.auth.signOut();
-    return showAlert(alertBox, 'This account has been deactivated. Please contact the system administrator.', 'error');
+    return showAlert(alertBox, 'This account is inactive and cannot sign in.', 'error');
   }
 
   // Helper to resolve effective user role from public.users
@@ -175,7 +175,7 @@ async function handleLogin(event) {
   window.location.href = effectiveRole === 'Admin' ? '/admin' : '/dashboard';
   } catch (err) {
     showAlert(alertBox, AUTH_CONNECTION_MESSAGE);
-  } finally { setLoading(submitBtn, false, 'Sign In'); }
+  } finally { setLoading(submitBtn, false, 'Sign in'); }
 
 }
 
@@ -194,7 +194,7 @@ async function handleLogout() {
     const {error} = await supabaseClient.auth.signOut();
     if (error) throw error;
     window.location.replace('/login');
-  } catch { alert('Sign out failed. Please retry.'); }
+  } catch { alert('You could not be signed out. Try again before leaving this device.'); }
 }
 
 // ----------------------------------------------------------------------------
@@ -235,7 +235,7 @@ async function resumeSavedSession() {
     if (!row || row.account_status !== 'Active' || !resolveEffectiveRole(row)) {
       await supabaseClient.auth.signOut({scope:'local'});
       const box = document.getElementById('form-alert');
-      if (box) showAlert(box,'This account is unavailable. Please contact the administrator.');
+      if (box) showAlert(box,'This account is unavailable and cannot sign in.');
       return;
     }
     window.location.replace((row.role === 'Admin' ? '/admin' : '/dashboard'));

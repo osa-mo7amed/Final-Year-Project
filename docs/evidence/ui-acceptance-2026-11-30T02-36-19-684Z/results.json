@@ -1,0 +1,307 @@
+{
+  "runAt": "2026-11-30T02:36:19.686Z",
+  "scope": "Stage 2.3.1; repository files fulfilled by Playwright routing and synthetic mocked SDK; not HTTP server/live backend/UAT/performance",
+  "jobs": 4,
+  "checks": [
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "combined filters and required-skill AND exclude preferred-only match",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "reset restores complete corpus and preserves equal-score input order",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "company and placement/location filters",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "no-results reset and keyboard Enter search",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "filter selects have accessible labels",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "search has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "outage remains unavailable after Reset, not empty successful results",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "outage retry restores listings and clears stale error after service recovers",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "keyboard dialog focus trap, Escape and focus return",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "page alerts provide polite live regions",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 1440,
+      "name": "no uncaught page errors",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "combined filters and required-skill AND exclude preferred-only match",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "reset restores complete corpus and preserves equal-score input order",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "company and placement/location filters",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "no-results reset and keyboard Enter search",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "filter selects have accessible labels",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "search has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "outage remains unavailable after Reset, not empty successful results",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "outage retry restores listings and clears stale error after service recovers",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "keyboard dialog focus trap, Escape and focus return",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "page alerts provide polite live regions",
+      "status": "PASS"
+    },
+    {
+      "channel": "chrome",
+      "width": 390,
+      "name": "no uncaught page errors",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "combined filters and required-skill AND exclude preferred-only match",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "reset restores complete corpus and preserves equal-score input order",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "company and placement/location filters",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "no-results reset and keyboard Enter search",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "filter selects have accessible labels",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "search has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "outage remains unavailable after Reset, not empty successful results",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "outage retry restores listings and clears stale error after service recovers",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "keyboard dialog focus trap, Escape and focus return",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "page alerts provide polite live regions",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 1440,
+      "name": "no uncaught page errors",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "combined filters and required-skill AND exclude preferred-only match",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "reset restores complete corpus and preserves equal-score input order",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "company and placement/location filters",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "no-results reset and keyboard Enter search",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "filter selects have accessible labels",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "search has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "outage remains unavailable after Reset, not empty successful results",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "outage retry restores listings and clears stale error after service recovers",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "keyboard dialog focus trap, Escape and focus return",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "page alerts provide polite live regions",
+      "status": "PASS"
+    },
+    {
+      "channel": "msedge",
+      "width": 390,
+      "name": "no uncaught page errors",
+      "status": "PASS"
+    }
+  ],
+  "launches": [
+    {
+      "channel": "chrome",
+      "status": "PASS",
+      "version": "158.0.8127.37"
+    },
+    {
+      "channel": "msedge",
+      "status": "PASS",
+      "version": "158.0.4370.45"
+    }
+  ],
+  "externalRequestsBlocked": [
+    "https://fonts.googleapis.com"
+  ],
+  "screenshots": [
+    "chrome-search-1440.png",
+    "chrome-dashboard-1440.png",
+    "chrome-search-390.png",
+    "chrome-dashboard-390.png",
+    "msedge-search-1440.png",
+    "msedge-dashboard-1440.png",
+    "msedge-search-390.png",
+    "msedge-dashboard-390.png"
+  ],
+  "sourceSha256": {
+    "tests/ui-acceptance.cjs": "df022607084a7fbe93f45b4ed2fb50ba821d8ba81cb4353d5e4280a1a7a53394",
+    "tests/browser-fixtures.cjs": "860f2756c2b63bebc2b30b01eba696f06c03b6fbadf4c37246991283142d0502",
+    "frontend/js/search.js": "b7eb493c9cbdd290ab1f9019ecb9f0fdb08806f64d376815cddbeb784d6e009c",
+    "frontend/js/experience.js": "47b23eadab46bfb5c2712441b405f9998b2086fb8f3be4aa8f9600dbd87c3365",
+    "frontend/pages/search.html": "6a3275a51b613831ace626a3467e8b8b82c2289cf032df1c16cf25b31bbd060f"
+  },
+  "summary": {
+    "passed": 44,
+    "failed": 0
+  }
+}

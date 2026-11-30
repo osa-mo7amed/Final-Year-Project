@@ -1,6 +1,6 @@
 // ============================================================================
 // InternMatch — Profile Management Controller (profile.js)
-// Implements FR-3 / UC-03: Manage Profile & Profile Strength Indicator
+// Implements FR-3 / UC-03: My profile & Profile Strength Indicator
 // ============================================================================
 
 let currentUserId = null;
@@ -39,7 +39,7 @@ async function loadUserData() {
     .single();
 
   if (!error && userRow) {
-    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Student User';
+    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Your account';
     document.getElementById('sidebar-user-role').textContent = userRow.role || 'Student';
   }
 }
@@ -66,8 +66,8 @@ function populateSkillDropdowns() {
   const techSelect = document.getElementById('tech-skill-select');
   const softSelect = document.getElementById('soft-skill-select');
 
-  techSelect.innerHTML = '<option value="" disabled selected>Select a technical skill...</option>';
-  softSelect.innerHTML = '<option value="" disabled selected>Select a soft skill...</option>';
+  techSelect.innerHTML = '<option value="" disabled selected>Select a technical skill</option>';
+  softSelect.innerHTML = '<option value="" disabled selected>Select a soft skill</option>';
 
   masterSkills.forEach(s => {
     const opt = document.createElement('option');
@@ -94,7 +94,7 @@ async function loadUserProfile() {
 
   if (error && error.code !== 'PGRST116') {
     profileLoadFailed = true;
-    showToast('Failed to load profile details.', 'error');
+    showToast('Your profile could not be loaded. Reload the page to try again.', 'error');
     return;
   }
 
@@ -148,7 +148,7 @@ function renderSkillChips() {
   // Technical chips
   techContainer.innerHTML = '';
   if (userTechSkills.length === 0) {
-    techContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--text-dim);">No technical skills added yet.</span>';
+    techContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--text-dim);">No technical skills added. Select a skill below, then choose Add skill.</span>';
   } else {
     userTechSkills.forEach(s => {
       const chip = document.createElement('div');
@@ -161,7 +161,7 @@ function renderSkillChips() {
   // Soft chips
   softContainer.innerHTML = '';
   if (userSoftSkills.length === 0) {
-    softContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--text-dim);">No soft skills added yet.</span>';
+    softContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--text-dim);">No soft skills added. Select a skill below, then choose Add skill.</span>';
   } else {
     userSoftSkills.forEach(s => {
       const chip = document.createElement('div');
@@ -207,7 +207,7 @@ async function handleSaveProfile() {
   if (profileLoadFailed) return;
   const saveBtn = document.getElementById('save-profile-btn');
   saveBtn.disabled = true;
-  saveBtn.textContent = 'Saving...';
+  saveBtn.textContent = 'Saving…';
 
   const institution = document.getElementById('institution').value.trim();
   const programme = document.getElementById('programme').value.trim();
@@ -221,8 +221,8 @@ async function handleSaveProfile() {
   // Validation
   if (cgpa !== null && (isNaN(cgpa) || cgpa < 0 || cgpa > 4.0)) {
     saveBtn.disabled = false;
-    saveBtn.textContent = 'Save Changes';
-    return showToast('CGPA must be a valid number between 0.00 and 4.00', 'error');
+    saveBtn.textContent = 'Save changes';
+    return showToast('Enter a CGPA between 0.00 and 4.00.', 'error');
   }
 
   try {
@@ -235,7 +235,7 @@ async function handleSaveProfile() {
     currentProfileId=data;
     showToast('Profile and skills saved. Recommendations use these changes on their next load.','success');
   } catch(err) {showToast('Profile could not be saved. Check your inputs and retry.','error');}
-  finally {saveBtn.disabled=false;saveBtn.textContent='Save Changes';}
+  finally {saveBtn.disabled=false;saveBtn.textContent='Save changes';}
 }
 
 // ----------------------------------------------------------------------------
@@ -257,7 +257,7 @@ function setupEventListeners() {
     if (!skillId) return;
 
     if (userTechSkills.some(s => s.skill_id === skillId)) {
-      return showToast('Skill is already added to your profile.', 'error');
+      return showToast('This skill is already in your profile.', 'error');
     }
 
     const skillObj = masterSkills.find(s => s.skill_id === skillId);
@@ -275,7 +275,7 @@ function setupEventListeners() {
     if (!skillId) return;
 
     if (userSoftSkills.some(s => s.skill_id === skillId)) {
-      return showToast('Skill is already added to your profile.', 'error');
+      return showToast('This skill is already in your profile.', 'error');
     }
 
     const skillObj = masterSkills.find(s => s.skill_id === skillId);

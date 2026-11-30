@@ -15,8 +15,8 @@ const SavedJobs = (() => {
     if (error) {
       const missingSetup = ['42P01', 'PGRST205'].includes(error.code);
       throw new Error(missingSetup
-        ? 'Saving jobs is temporarily unavailable. Your job has not been saved.'
-        : 'Saved jobs could not be loaded. Please retry.');
+        ? 'Saved jobs are temporarily unavailable. Try again later.'
+        : 'Saved jobs could not be loaded. Try again.');
     }
     return data || [];
   }
@@ -31,7 +31,7 @@ const SavedJobs = (() => {
   function refresh() {
     document.querySelectorAll('[data-save-job]').forEach(button => {
       const id = Number(button.dataset.saveJob), saved = ids.has(id);
-      button.textContent = saved ? 'Saved · Unsave' : 'Save Job';
+      button.textContent = saved ? 'Remove saved job' : 'Save job';
       button.setAttribute('aria-pressed', String(saved));
       button.disabled = pending.has(id);
     });
@@ -40,7 +40,7 @@ const SavedJobs = (() => {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'btn btn-outline';
     el.dataset.saveJob = String(id);
-    el.textContent = ids.has(Number(id)) ? 'Saved · Unsave' : 'Save Job';
+    el.textContent = ids.has(Number(id)) ? 'Remove saved job' : 'Save job';
     el.setAttribute('aria-pressed', String(ids.has(Number(id))));
     el.disabled = pending.has(Number(id));
     return el;
@@ -48,7 +48,7 @@ const SavedJobs = (() => {
   async function toggle(id) {
     id = Number(id);
     if (pending.has(id)) return;
-    // A click labelled Save Job must save, even when the initial read failed.
+    // A click labelled Save job must save, even when the initial read failed.
     // Refresh first so an existing save is never accidentally removed.
     const recovering = !ready;
     pending.add(id); refresh();
@@ -66,7 +66,7 @@ const SavedJobs = (() => {
       const {error} = saved
         ? await query.delete().eq('user_id', userId).eq('job_posting_id', id)
         : await query.insert({user_id:userId, job_posting_id:id});
-      if (error && !(error.code === '23505' && !saved)) throw new Error('Could not update saved job. Please retry.');
+      if (error && !(error.code === '23505' && !saved)) throw new Error('Could not update saved job. Try again.');
       if (saved) ids.delete(id); else ids.add(id);
       document.getElementById('saved-jobs-message')?.remove();
       document.dispatchEvent(new CustomEvent('saved-jobs-changed', {detail:{id, saved:!saved}}));
@@ -76,7 +76,7 @@ const SavedJobs = (() => {
     const target = event.target.closest('[data-save-job]');
     if (!target) return;
     try { await toggle(target.dataset.saveJob); }
-    catch (error) { notify(error.message); }
+    catch (error) { notify('Saved jobs could not be updated. Try again.'); }
   });
   function notify(message) {
     let el = document.getElementById('saved-jobs-message');
@@ -90,7 +90,7 @@ const SavedJobs = (() => {
   async function start(id) {
     try { await init(id); document.getElementById('saved-jobs-message')?.remove(); }
     catch (error) {
-      notify(error.message);
+      notify('Saved jobs could not be loaded. Try again.');
       const retry = document.createElement('button'); retry.className = 'btn btn-outline'; retry.textContent = 'Try again';
       retry.onclick = async () => { retry.remove(); await start(id); document.dispatchEvent(new CustomEvent('saved-jobs-changed')); };
       document.getElementById('saved-jobs-message').append(retry);
@@ -111,7 +111,7 @@ const SavedJobs = (() => {
     container.textContent = 'Loading saved jobs…';
     try {
       const rows = await list(); container.replaceChildren();
-      if (!rows.length) container.innerHTML = '<p>No saved jobs yet. <a href="/jobs">Explore jobs</a> and save opportunities here.</p>';
+      if (!rows.length) container.innerHTML = '<p>No saved jobs yet. <a href="/jobs">Explore jobs</a> and select Save job to keep them here. Saving does not submit an application.</p>';
       rows.forEach(row => {
         const job = row.job_postings, state = availability(job);
         const card = document.createElement('article'); card.className = 'job-card';
@@ -120,17 +120,17 @@ const SavedJobs = (() => {
         const status = document.createElement('p'); status.textContent = state; status.className = 'tag-chip';
         const actions = document.createElement('div'); actions.className = 'saved-job-actions';
         if (job) {
-          const view = document.createElement('button'); view.className = 'btn btn-outline'; view.textContent = 'View Details'; view.onclick = () => details(job); actions.append(view);
+          const view = document.createElement('button'); view.className = 'btn btn-outline'; view.textContent = 'View details'; view.onclick = () => details(job); actions.append(view);
         }
         const analysis = document.createElement(state === 'Available' ? 'a' : 'button');
-        analysis.className = 'btn btn-secondary'; analysis.textContent = 'Skill Analysis';
+        analysis.className = 'btn btn-secondary'; analysis.textContent = 'View skill analysis';
         if (state === 'Available') analysis.href = `/skill-analysis?job_id=${row.job_posting_id}`;
         else { analysis.disabled = true; analysis.title = `${state}: analysis unavailable`; }
         actions.append(analysis, button(row.job_posting_id)); card.append(title, meta, status, actions); container.append(card);
       });
     } catch (error) {
-      container.textContent = error.message;
-      const retry = document.createElement('button'); retry.className = 'btn btn-outline'; retry.textContent = 'Retry'; retry.onclick = renderProfile; container.append(retry);
+      container.textContent = 'Saved jobs could not be loaded. Try again.';
+      const retry = document.createElement('button'); retry.className = 'btn btn-outline'; retry.textContent = 'Try again'; retry.onclick = renderProfile; container.append(retry);
     }
   }
   return {start, init, list, button, refresh, toggle, availability, details, renderProfile};

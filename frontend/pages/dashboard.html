@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Career Dashboard</title>
+  <title>InternMatch | Dashboard</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -21,15 +21,15 @@
     </div>
     <ul class="nav-menu">
       <li><a href="/dashboard" class="nav-link active"><span>📊</span> Dashboard</a></li>
-      <li><a href="/profile" class="nav-link"><span>👤</span> My Profile</a></li>
-      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill Analysis</a></li>
-      <li><a href="/jobs" class="nav-link"><span>🔍</span> Search Jobs</a></li>
+      <li><a href="/profile" class="nav-link"><span>👤</span> Profile</a></li>
+      <li><a href="/skill-analysis" class="nav-link"><span>📈</span> Skill analysis</a></li>
+      <li><a href="/jobs" class="nav-link"><span>🔍</span> Jobs</a></li>
     </ul>
-    <div class="sidebar-tip"><strong>A little progress, every day.</strong>Keep your skills up to date. Your next opportunity starts with you.</div>
+    <div class="sidebar-tip"><strong>Keep your profile current.</strong>Add skills as you learn them, then save your changes.</div>
     <div class="sidebar-user">
-      <div class="user-name" id="sidebar-user-name">Loading...</div>
+      <div class="user-name" id="sidebar-user-name">Loading…</div>
       <div class="user-id" id="sidebar-user-role">Student</div>
-      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign Out</button>
+      <button id="logout-btn" class="btn btn-outline" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 7px;">Sign out</button>
     </div>
   </aside>
 
@@ -37,8 +37,8 @@
   <main class="app-main" id="main-content">
     <header class="main-header">
       <div>
-        <h2>Job Recommendations</h2>
-        <span style="font-size: 0.82rem; color: var(--im-text-dim);">Personalised matching ranked for your academic profile</span>
+        <h2>Recommended jobs</h2>
+        <span style="font-size: 0.82rem; color: var(--im-text-dim);">Jobs ranked by skill compatibility and career interests</span>
       </div>
       <div style="font-size: 0.82rem; color: var(--im-text-muted); background: var(--im-surface); padding: 6px 12px; border-radius: var(--radius-full); border: 1px solid var(--im-border);">
         Your career workspace
@@ -47,7 +47,7 @@
 
     <div class="main-content">
 <p class="data-notice" role="note">Educational prototype: sample postings are not verified current vacancies. Scores indicate profile compatibility, not hiring probability.</p>
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR CAREER, IN FOCUS</span><h1>Good things start with the right match.</h1><p>Discover opportunities built around your strengths. Your next chapter starts here.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR CAREER, IN FOCUS</span><h1>Explore your recommended jobs.</h1><p>Compare listed requirements with your profile, save jobs, and review skills to develop.</p></div><img src="/frontend/assets/career-2-640.jpg" width="640" height="360" alt="" /></section>
       <div id="dashboard-alert" class="alert-toast"></div>
 
       <!-- Profile Strength Card (Figure 4.5) -->
@@ -55,7 +55,7 @@
         <div class="strength-header">
           <div class="strength-label">
             <span>⚡</span>
-            <span>Profile Readiness Score</span>
+            <span>Profile completeness</span>
           </div>
           <span class="strength-value" id="strength-val">Loading…</span>
         </div>
@@ -63,22 +63,22 @@
           <div class="strength-bar-fill" id="strength-bar" style="width: 0%;"></div>
         </div>
         <div class="strength-hint" id="strength-message">
-          Add technical skills and career interests in My Profile to describe your background more fully.
+          Add technical skills and career interests in My profile to describe your background more fully.
         </div>
       </div>
 
       <!-- Incomplete Profile Warning (if applicable) -->
       <div id="incomplete-profile-box" class="card" style="display: none; border-left: 4px solid var(--im-gap); background-color: rgba(245, 158, 11, 0.05); padding: 24px;">
-        <h3 style="color: var(--im-gap-text); margin-bottom: 8px; font-size: 1.15rem;">⚠️ Build Your Profile to Unlock Recommendations</h3>
+        <h3 style="color: var(--im-gap-text); margin-bottom: 8px; font-size: 1.15rem;">Add skills to your profile</h3>
         <p style="margin-bottom: 18px; color: var(--im-text-muted);">Your profile has no saved skills yet. Add relevant skills and academic details to make the compatibility breakdown more useful.</p>
-        <a href="/profile" class="btn btn-primary" style="width: auto;">Complete Profile Now →</a>
+        <a href="/profile" class="btn btn-primary" style="width: auto;">Edit profile</a>
       </div>
 
       <!-- Recommendations Feed -->
       <div id="recommendations-container">
         <div style="text-align: center; padding: 50px 20px; color: var(--im-text-muted); background: var(--im-surface); border: 1px dashed var(--im-border); border-radius: var(--radius-md);">
           <div style="font-size: 1.5rem; margin-bottom: 10px;">⚙️</div>
-          Calculating personalized recommendations based on your profile…
+          Loading recommendations…
         </div>
       </div>
 
@@ -90,7 +90,7 @@
 <div class="modal-overlay" id="job-modal">
   <div class="modal-box">
     <div class="card-header" style="margin-bottom: 14px; padding-bottom: 14px;">
-      <h3 id="modal-job-title" style="font-size: 1.3rem;">Job Title</h3>
+      <h3 id="modal-job-title" style="font-size: 1.3rem;">Job title</h3>
       <button class="btn btn-outline" id="close-modal-btn" style="padding: 5px 12px; font-size: 0.8rem;">✕ Close</button>
     </div>
     <div id="modal-company" style="color: #a5b4fc; font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 16px;">Company</div>
@@ -100,19 +100,20 @@
     </div>
 
     <div style="margin-bottom: 22px;">
-      <h4 style="margin-bottom: 8px; color: var(--im-text-muted); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em;">Role Overview & Responsibilities</h4>
+      <h4 style="margin-bottom: 8px; color: var(--im-text-muted); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em;">Job description</h4>
       <p id="modal-desc" style="line-height: 1.65; font-size: 0.92rem; color: #cbd5e1;"></p>
     </div>
 
     <div style="margin-bottom: 24px;">
-      <h4 style="margin-bottom: 8px; color: var(--im-text-muted); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em;">Required & Preferred Skills</h4>
+      <h4 style="margin-bottom: 8px; color: var(--im-text-muted); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em;">Required and preferred skills</h4>
       <div class="tag-container" id="modal-skills"></div>
     </div>
 
+    <p class="data-notice">Submitting records an application in InternMatch. It does not send it to the employer. Check the employer’s application process separately.</p>
     <div style="display: flex; gap: 12px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--im-border);">
       <span id="modal-save-slot"></span>
-      <a href="#" id="modal-analysis-link" class="btn btn-secondary" style="flex: 1;">Detailed Skill Analysis →</a>
-      <button id="modal-apply-btn" class="btn btn-primary" style="flex: 1;">Apply to Position</button>
+      <a href="#" id="modal-analysis-link" class="btn btn-secondary" style="flex: 1;">View skill analysis</a>
+      <button id="modal-apply-btn" class="btn btn-primary" style="flex: 1;">Submit application</button>
     </div>
   </div>
 </div>

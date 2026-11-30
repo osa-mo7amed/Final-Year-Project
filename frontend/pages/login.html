@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Sign In</title>
+  <title>InternMatch | Sign in</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -13,19 +13,19 @@
 </head>
 <body>
 
-<div class="auth-wrapper"><aside class="auth-story"><img src="/frontend/assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="/" class="brand-logo"><span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Big ambitions.<br><em>Brighter beginnings.</em></h1><p>Your skills are the starting point. Let’s find the opportunities that help you turn them into something meaningful.</p></div></aside>
+<div class="auth-wrapper"><aside class="auth-story"><img src="/frontend/assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="/" class="brand-logo"><span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">INTERNSHIPS AND GRADUATE JOBS</span><h1>Your skills.<br><em>Your next step.</em></h1><p>Explore job listings, compare skill requirements, and plan what to learn next.</p></div></aside>
   <main class="auth-card" id="main-content"><a href="/" class="auth-back">← Back to home</a>
     <h2 style="font-size: 1.65rem;">Welcome back</h2>
     <p style="color: var(--im-text-muted); font-size: 0.92rem; margin-top: 6px; margin-bottom: 26px;">
-      Sign in to access your personalised career dashboard
+      Sign in to your InternMatch account.
     </p>
 
     <div id="form-alert" class="alert-toast"></div>
 
     <form id="login-form" novalidate>
       <div class="form-group">
-        <label class="form-label" for="email">Student / User Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" class="form-control" placeholder="e.g. osama@student.uniten.edu.my" required />
+        <label class="form-label" for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" class="form-control" placeholder="e.g. name@example.com" required />
       </div>
 
       <div class="form-group">
@@ -36,11 +36,11 @@
         <input type="password" id="password" name="password" autocomplete="current-password" class="form-control" placeholder="••••••••" required />
       </div>
 
-      <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 14px; width: 100%; padding: 12px; font-size: 0.95rem;">Sign In →</button>
+      <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 14px; width: 100%; padding: 12px; font-size: 0.95rem;">Sign in</button>
     </form>
 
     <div style="text-align: center; margin-top: 26px; font-size: 0.88rem; color: var(--im-text-muted);">
-      Don't have an account? <a href="/register" style="font-weight: 600; color: #a5b4fc;">Register Now</a>
+      Don't have an account? <a href="/register" style="font-weight: 600; color: #a5b4fc;">Create account</a>
     </div>
   </main>
 </div>
@@ -57,8 +57,8 @@
     try {
       const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:new URL('/frontend/pages/reset-password.html',location.href).href});
       if(error) throw error;
-      showAlert(box,'If the address is registered, a recovery link will be sent. Check your inbox.','success');
-    }catch {showAlert(box,'Recovery could not be requested. Please retry later.');}
+      showAlert(box,'Password reset requested. If the address is registered, check your inbox and spam folder for a reset link.','success');
+    }catch {showAlert(box,'A password reset could not be requested. Try again later.');}
   });
 </script>
 </body>

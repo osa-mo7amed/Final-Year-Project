@@ -16,7 +16,7 @@ document.getElementById('create-user-form').addEventListener('submit',async even
       if((await client.auth.getSession()).data.session){
         const {error}=await client.auth.signOut();if(error)throw error;
       }
-    } catch {showToast('Account request finished, but test-client sign out could not be confirmed. Reload before trying again.','error');}
+    } catch {showToast('Account creation finished, but its temporary session could not be signed out. Reload before creating another account.','error');}
     finally {button.disabled=false;}
   }
 });

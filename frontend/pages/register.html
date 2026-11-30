@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | Create Account</title>
+  <title>InternMatch | Create account</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -13,11 +13,11 @@
 </head>
 <body>
 
-<div class="auth-wrapper"><aside class="auth-story"><img src="/frontend/assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="/" class="brand-logo"><span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Big ambitions.<br><em>Brighter beginnings.</em></h1><p>Your skills are the starting point. Let’s find the opportunities that help you turn them into something meaningful.</p></div></aside>
+<div class="auth-wrapper"><aside class="auth-story"><img src="/frontend/assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="/" class="brand-logo"><span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">INTERNSHIPS AND GRADUATE JOBS</span><h1>Your skills.<br><em>Your next step.</em></h1><p>Explore job listings, compare skill requirements, and plan what to learn next.</p></div></aside>
   <main class="auth-card" id="main-content"><a href="/" class="auth-back">← Back to home</a>
-    <h2 style="font-size: 1.65rem;">Create student account</h2>
+    <h2 style="font-size: 1.65rem;">Create your account</h2>
     <p style="color: var(--im-text-muted); font-size: 0.92rem; margin-top: 6px; margin-bottom: 26px;">
-      Start matching with curated internship & job opportunities
+      Explore internships and graduate jobs using your skills and interests.
     </p>
 
     <div id="form-alert" class="alert-toast"></div>
@@ -25,41 +25,41 @@
     <form id="register-form" novalidate>
       <div class="form-group">
         <label class="form-label" for="fullName">Full name *</label>
-        <input type="text" id="fullName" name="fullName" autocomplete="name" class="form-control" placeholder="e.g. Osama Mohammed Ali Abdaslam" required />
+        <input type="text" id="fullName" name="fullName" autocomplete="name" class="form-control" placeholder="Enter your full name" required />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="email">Student / University email address *</label>
-        <input type="email" id="email" name="email" autocomplete="email" class="form-control" placeholder="e.g. osama@student.uniten.edu.my" required />
+        <label class="form-label" for="email">Email address *</label>
+        <input type="email" id="email" name="email" autocomplete="email" class="form-control" placeholder="e.g. name@example.com" required />
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;" class="responsive-form-grid">
         <div class="form-group">
           <label class="form-label" for="password">Password *</label>
-          <input type="password" id="password" name="password" autocomplete="new-password" class="form-control" placeholder="••••••••" required />
+          <input type="password" id="password" name="password" autocomplete="new-password" class="form-control" placeholder="At least 8 characters" required />
         </div>
         <div class="form-group">
           <label class="form-label" for="confirmPassword">Confirm password *</label>
-          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" class="form-control" placeholder="••••••••" required />
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" class="form-control" placeholder="At least 8 characters" required />
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;" class="responsive-form-grid">
         <div class="form-group">
-          <label class="form-label" for="fieldOfStudy">Field of study</label>
+          <label class="form-label" for="fieldOfStudy">Field of study *</label>
           <input type="text" id="fieldOfStudy" name="fieldOfStudy" class="form-control" placeholder="e.g. Software Engineering" />
         </div>
         <div class="form-group">
           <label class="form-label" for="academicStatus">Academic status *</label>
           <select id="academicStatus" name="academicStatus" class="form-control" required>
             <option value="" selected disabled>Select your status</option>
-            <option value="Student">Currently Enrolled Student</option>
-            <option value="Graduate">Fresh Graduate</option>
+            <option value="Student">Student</option>
+            <option value="Graduate">Graduate</option>
           </select>
         </div>
       </div>
 
-      <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 14px; width: 100%; padding: 12px; font-size: 0.95rem;">Create Account →</button>
+      <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 14px; width: 100%; padding: 12px; font-size: 0.95rem;">Create account</button>
     </form>
 
     <div style="text-align: center; margin-top: 26px; font-size: 0.88rem; color: var(--im-text-muted);">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternMatch | User Management</title>
+  <title>InternMatch | Manage users</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
   <link rel="stylesheet" href="/frontend/css/styles.css" />
@@ -16,38 +16,38 @@
 <!-- Admin Header Bar (Figure 4.10) -->
 <header class="main-header" style="position: sticky; top: 0;">
   <div class="brand-logo" style="padding: 0; border: none;">
-    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administrator Panel</span>
+    <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span><span style="font-size: 0.85rem; color: var(--im-gap-text); font-weight: 600;">/ Administration</span>
   </div>
   <div style="display: flex; align-items: center; gap: 20px;">
     <a href="/admin" class="admin-overview-link">Overview</a>
-    <a href="/admin/jobs" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage Jobs</a>
-    <a href="/admin/users" style="font-weight: 700; color: #a5b4fc; text-decoration: none; border-bottom: 2px solid var(--im-accent); padding-bottom: 4px;">Manage Users</a>
-    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign Out</button>
+    <a href="/admin/jobs" style="font-weight: 500; color: var(--im-text-muted); text-decoration: none;">Manage jobs</a>
+    <a href="/admin/users" style="font-weight: 700; color: #a5b4fc; text-decoration: none; border-bottom: 2px solid var(--im-accent); padding-bottom: 4px;">Manage users</a>
+    <button id="logout-btn" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Sign out</button>
   </div>
 </header>
 
 <div id="main-content" class="main-content" style="max-width: 1200px; margin: 0 auto; padding-top: 32px;">
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR COMMUNITY</span><h1>Support every next chapter.</h1><p>Manage your community of students, graduates, and administrators in one place.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">YOUR COMMUNITY</span><h1>Manage user accounts.</h1><p>Manage your community of students, graduates, and administrators in one place.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
   <div id="users-alert" class="alert-toast"></div>
 
   <!-- Page Title & Search -->
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
     <div>
-      <h2>User Accounts</h2>
-      <p id="users-count-label">Loading registered users count…</p>
+      <h2>User accounts</h2>
+      <p id="users-count-label">Loading users…</p>
     </div>
     <div style="display: flex; gap: 12px; align-items: center;">
-      <input type="text" id="user-search-input" class="form-control" placeholder="Search by name, role or field..." style="width: 300px;" />
+      <input type="text" id="user-search-input" class="form-control" placeholder="Search users" style="width: 300px;" />
     </div>
   </div>
 
   <details class="card" style="margin-bottom:24px">
     <summary>Create a student or graduate account</summary>
-    <p>Email verification is required. Assign administrator access separately after confirming the account owner.</p>
+    <p>Email verification follows the account service settings. Assign administrator access separately after confirming the account owner.</p>
     <form id="create-user-form" class="responsive-form-grid">
       <label for="newName">Full name</label><input class="form-control" id="newName" name="newName" required minlength="2" maxlength="100">
-      <label for="newEmail">Email</label><input class="form-control" id="newEmail" name="newEmail" type="email" required autocomplete="off">
-      <label for="newPassword">Initial password (share privately)</label><input class="form-control" id="newPassword" name="newPassword" type="password" required minlength="8" autocomplete="new-password">
+      <label for="newEmail">Email address</label><input class="form-control" id="newEmail" name="newEmail" type="email" required autocomplete="off">
+      <label for="newPassword">Initial password (at least 8 characters)</label><input class="form-control" id="newPassword" name="newPassword" type="password" required minlength="8" autocomplete="new-password">
       <label for="newField">Field of study</label><input class="form-control" id="newField" name="newField" required maxlength="100">
       <label for="newRole">Academic status</label><select class="form-control" id="newRole" name="newRole"><option>Student</option><option>Graduate</option></select>
       <button class="btn btn-primary" type="submit" id="create-user-btn">Create account</button>
@@ -58,10 +58,10 @@
     <table class="data-table">
       <thead>
         <tr>
-          <th>Full Name</th>
+          <th>Full name</th>
           <th>User ID</th>
           <th>Role</th>
-          <th>Field of Study</th>
+          <th>Field of study</th>
           <th>Status</th>
           <th style="text-align: right;">Actions</th>
         </tr>
@@ -83,11 +83,11 @@
   </div>
 </div>
 
-<!-- Edit User Account Modal -->
+<!-- Edit user account Modal -->
 <div class="modal-overlay" id="user-edit-modal">
   <div class="modal-box" style="max-width: 480px;">
     <div class="card-header">
-      <h3>Edit User Account</h3>
+      <h3>Edit user account</h3>
       <button class="btn btn-outline" id="close-user-modal-btn" style="padding: 4px 10px; font-size: 0.8rem;">✕ Close</button>
     </div>
 
@@ -95,12 +95,12 @@
       <input type="hidden" id="edit-user-id" />
 
       <div class="form-group">
-        <label class="form-label" for="editUserName">Full Name</label>
+        <label class="form-label" for="editUserName">Full name</label>
         <input type="text" id="editUserName" class="form-control" required />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="editUserRole">Assigned Role *</label>
+        <label class="form-label" for="editUserRole">Role *</label>
         <select id="editUserRole" class="form-control" required>
           <option value="Student">Student</option>
           <option value="Graduate">Graduate</option>
@@ -109,16 +109,16 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="editUserStatus">Account Status *</label>
+        <label class="form-label" for="editUserStatus">Account status *</label>
         <select id="editUserStatus" class="form-control" required>
           <option value="Active">Active</option>
-          <option value="Inactive">Inactive (Deactivated)</option>
+          <option value="Inactive">Inactive</option>
         </select>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
         <button type="button" class="btn btn-outline" id="cancel-user-modal-btn" style="width: auto;">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="save-user-btn" style="width: auto;">Save Changes</button>
+        <button type="submit" class="btn btn-primary" id="save-user-btn" style="width: auto;">Save changes</button>
       </div>
     </form>
   </div>

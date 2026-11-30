@@ -1,5 +1,5 @@
 // ============================================================================
-// InternMatch — Skill Alignment & Gap Analysis Controller (skill-analysis.js)
+// InternMatch — Skill analysis Controller (skill-analysis.js)
 // Implements FR-5 / UC-05: Skill Alignment, Gap Identification & Structured Guidance
 // ============================================================================
 
@@ -46,7 +46,7 @@ async function loadUserData() {
     .single();
 
   if (!error && userRow) {
-    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Student User';
+    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Your account';
     document.getElementById('sidebar-user-role').textContent = userRow.role || 'Student';
   }
 }
@@ -78,10 +78,10 @@ async function initJobSelector() {
   const banner = document.getElementById('job-select-banner');
   const select = document.getElementById('job-selector');
   banner.style.display = 'block'; select.disabled = true;
-  resetAnalysis('Choose a saved job to inspect alignment.');
+  resetAnalysis('Choose a saved job to compare its skills with your profile.');
   let rows;
   try { rows = await SavedJobs.list(); }
-  catch (error) { resetAnalysis(error.message); return; }
+  catch (error) { resetAnalysis('Skill analysis could not be loaded. Reload the page to try again.'); return; }
   select.innerHTML = '<option value="">Choose a saved job…</option>';
   if (!rows.length) {
     document.getElementById('analysis-state').innerHTML = 'No saved jobs yet. <a href="/jobs">Explore jobs</a> to save an opportunity for analysis.';
@@ -96,10 +96,10 @@ async function initJobSelector() {
   select.disabled = false;
   select.onchange = () => {
     currentJobId = Number(select.value);
-    if (currentJobId) analyzeJob(currentJobId); else { ++analysisRequest; resetAnalysis('Choose a saved job to inspect alignment.'); }
+    if (currentJobId) analyzeJob(currentJobId); else { ++analysisRequest; resetAnalysis('Choose a saved job to compare its skills with your profile.'); }
   };
   if (!rows.some(row => SavedJobs.availability(row.job_postings) === 'Available')) {
-    document.getElementById('analysis-state').innerHTML = 'Your saved jobs are closed or expired. <a href="/jobs">Explore jobs</a> for available opportunities.';
+    document.getElementById('analysis-state').innerHTML = 'Your saved jobs are unavailable, closed, or expired. <a href="/jobs">Explore jobs</a> for available opportunities.';
   }
 }
 
@@ -108,10 +108,10 @@ function resetAnalysis(message) {
   currentJobData = null;
   document.getElementById('analysis-results').hidden = true;
   document.getElementById('analysis-state').textContent = message;
-  document.getElementById('header-job-subtitle').textContent = 'Skill Analysis';
+  document.getElementById('header-job-subtitle').textContent = 'Skill analysis';
   document.getElementById('analysis-save-slot').replaceChildren();
   ['header-apply-btn','bottom-apply-btn'].forEach(id => {
-    const button = document.getElementById(id); button.disabled = true; button.textContent = 'Apply Now';
+    const button = document.getElementById(id); button.disabled = true; button.textContent = 'Submit application';
   });
 }
 
@@ -123,10 +123,10 @@ async function analyzeJob(jobId) {
   resetAnalysis('Loading skill analysis…');
   let job;
   try { job = (await fetchRecommendations(currentUserId)).find(j => j.job_posting_id === jobId); }
-  catch (error) { if (request === analysisRequest) resetAnalysis(error.message); return; }
+  catch (error) { if (request === analysisRequest) resetAnalysis('Skill analysis could not be loaded. Reload the page to try again.'); return; }
   if (request !== analysisRequest) return;
   if (!job || SavedJobs.availability(job) !== 'Available') {
-    resetAnalysis('This listing is unavailable, closed or expired. Applications and analysis are unavailable.');
+    resetAnalysis('This job is unavailable, closed, or expired. Search jobs to find an available listing.');
     return;
   }
   currentJobId = jobId; currentJobData = job;
@@ -141,10 +141,10 @@ async function analyzeJob(jobId) {
 
   const deadlineText = job.deadline
     ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    : 'Open Until Filled';
+    : 'No deadline listed';
 
   document.getElementById('bottom-deadline-text').textContent =
-    `Application closes ${deadlineText} · ${job.company}.`;
+    `Deadline: ${deadlineText} · ${job.company}.`;
 
   const matchedSkills = job.matched_skills || [];
   const missingSkills = job.missing_skills || [];
@@ -165,11 +165,11 @@ async function analyzeJob(jobId) {
   const summaryTextEl = document.getElementById('analysis-summary-text');
   summaryTextEl.textContent = `${assessment.counts} ${job.explanation}`;
 
-  // Render Matched Skills (✓ Green)
+  // Render Matching skills (✓ Green)
   const matchedListEl = document.getElementById('matched-skills-list');
   matchedListEl.innerHTML = '';
   if (matchedSkills.length === 0) {
-    matchedListEl.textContent = assessment.insufficient ? 'No mapped requirements to compare.' : 'No matching skills identified for this posting.';
+    matchedListEl.textContent = assessment.insufficient ? 'No listed skill requirements to compare. Review the job description.' : 'No listed skills match your profile. Review the requirements below or update your profile.';
   } else {
     matchedSkills.forEach(s => {
       const chip = document.createElement('div');
@@ -219,7 +219,7 @@ function renderGuidance(missingSkills, assessment) {
 
     const g = item.guidance || {
       learning_direction: `Study core documentation and fundamental concepts for ${item.skill_name}.`,
-      practice_area: 'Skill Acquisition',
+      practice_area: 'Getting started',
       expected_outcome: `Build a small portfolio project to demonstrate competence in ${item.skill_name}.`,
       recommended_duration: '2-3 weeks'
     };
@@ -230,8 +230,8 @@ function renderGuidance(missingSkills, assessment) {
         ${escapeHtml(g.learning_direction)}
       </p>
       <div style="font-size: 0.84rem; color: var(--text-muted); display: flex; gap: 16px; flex-wrap: wrap;">
-        <span><strong>Target Outcome:</strong> ${escapeHtml(g.expected_outcome)}</span>
-        <span><strong>Estimated Duration:</strong> ${escapeHtml(g.recommended_duration)}</span>
+        <span><strong>Practice goal:</strong> ${escapeHtml(g.expected_outcome)}</span>
+        <span><strong>Suggested time:</strong> ${escapeHtml(g.recommended_duration)}</span>
       </div>
     `;
 
@@ -240,7 +240,7 @@ function renderGuidance(missingSkills, assessment) {
 }
 
 // ----------------------------------------------------------------------------
-// 5. Apply Now Handler
+// 5. Submit application Handler
 // ----------------------------------------------------------------------------
 function setupEventListeners() {
   document.getElementById('logout-btn').addEventListener('click', handleLogout);
@@ -249,7 +249,7 @@ function setupEventListeners() {
     if (!currentJobId || !currentJobData) return;
 
     const btns = [document.getElementById('header-apply-btn'), document.getElementById('bottom-apply-btn')];
-    btns.forEach(b => { b.disabled = true; b.textContent = 'Submitting...'; });
+    btns.forEach(b => { b.disabled = true; b.textContent = 'Submitting…'; });
 
     const { error } = await supabaseClient
       .from('applications')
@@ -261,14 +261,14 @@ function setupEventListeners() {
 
     if (error) {
       if (error.message.includes('unique') || error.code === '23505') {
-        showToast('You have already applied for this position.', 'info');
+        showToast('You already have an application recorded for this job.', 'info');
       } else {
-        showToast(`Application failed: ${error.message}`, 'error');
+        showToast('Your application could not be recorded. Refresh the page to check availability and try again.', 'error');
       }
-      btns.forEach(b => { b.disabled = false; b.textContent = 'Apply Now'; });
+      btns.forEach(b => { b.disabled = false; b.textContent = 'Submit application'; });
     } else {
-      showToast('Application submitted successfully!', 'success');
-      btns.forEach(b => { b.textContent = '✓ Applied'; });
+      showToast('Application recorded in InternMatch. This does not send it to the employer.', 'success');
+      btns.forEach(b => { b.textContent = 'Application recorded'; });
     }
   };
 

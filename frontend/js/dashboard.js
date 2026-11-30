@@ -31,7 +31,7 @@ async function loadUserData() {
     .single();
 
   if (!error && userRow) {
-    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Student User';
+    document.getElementById('sidebar-user-name').textContent = userRow.full_name || 'Your account';
     document.getElementById('sidebar-user-role').textContent = userRow.role || 'Student';
   }
 }
@@ -86,15 +86,15 @@ async function generateAndRenderRecommendations() {
 
   let recommendations;
   try { recommendations = await fetchRecommendations(currentUserId); }
-  catch (err) { container.textContent = err.message; return; }
+  catch (err) { container.textContent = 'Recommendations could not be loaded. Reload the page to try again.'; return; }
 
   rankedJobs = recommendations;
 
   if (recommendations.length === 0) {
     container.innerHTML = `
       <div class="card" style="text-align: center; padding: 40px;">
-        <h3>No Job Postings Available</h3>
-        <p style="margin-top: 8px;">There are currently no active internship or job postings in the database.</p>
+        <h3>No jobs available</h3>
+        <p style="margin-top: 8px;">No active jobs with open deadlines are available. Check back later or update your profile while you wait.</p>
       </div>
     `;
     return;
@@ -108,7 +108,7 @@ async function generateAndRenderRecommendations() {
     // Format deadline
     const deadlineText = job.deadline
       ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : 'Open Until Filled';
+      : 'No deadline listed';
 
     // Render skill chips
     let skillTagsHtml = '';
@@ -139,10 +139,10 @@ async function generateAndRenderRecommendations() {
       </div>
 
       <div class="job-meta-row" style="align-items: center; justify-content: space-between; margin-bottom: 0;">
-        <span>${escapeHtml(job.job_type)} · Closes ${deadlineText}</span>
+        <span>${escapeHtml(job.job_type)} · Deadline: ${deadlineText}</span>
         <div class="saved-job-actions">
-          <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">Skill Analysis</a>
-          <button class="btn btn-outline view-details-btn" data-id="${job.job_posting_id}" style="font-size: 0.82rem; padding: 6px 14px;">View Details</button>
+          <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">View skill analysis</a>
+          <button class="btn btn-outline view-details-btn" data-id="${job.job_posting_id}" style="font-size: 0.82rem; padding: 6px 14px;">View details</button>
         </div>
       </div>
     `;
@@ -181,7 +181,7 @@ function setupDashboardEvents() {
     if (!jobId) return;
 
     btn.disabled = true;
-    btn.textContent = 'Submitting Application...';
+    btn.textContent = 'Submitting…';
 
     const { error } = await supabaseClient
       .from('applications')
@@ -193,18 +193,18 @@ function setupDashboardEvents() {
 
     if (error) {
       if (error.message.includes('unique') || error.code === '23505') {
-        showDashboardToast('You have already submitted an application for this position.', 'info');
+        showDashboardToast('You already have an application recorded for this job.', 'info');
       } else {
-        showDashboardToast(`Application error: ${error.message}`, 'error');
+        showDashboardToast('Your application could not be recorded. Refresh the page to check availability and try again.', 'error');
       }
     } else {
-      showDashboardToast('Application submitted successfully!', 'success');
-      btn.textContent = '✓ Application Submitted';
+      showDashboardToast('Application recorded in InternMatch. This does not send it to the employer.', 'success');
+      btn.textContent = 'Application recorded';
       return;
     }
 
     btn.disabled = false;
-    btn.textContent = 'Apply to Position';
+    btn.textContent = 'Submit application';
   });
 }
 
@@ -216,12 +216,12 @@ function openJobModal(job) {
 
   const deadlineText = job.deadline
     ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    : 'Open Until Filled';
+    : 'No deadline listed';
 
   document.getElementById('modal-meta').innerHTML = `
     <span><strong>Type:</strong> ${escapeHtml(job.job_type)}</span>
     <span><strong>Industry:</strong> ${escapeHtml(job.industry || 'General')}</span>
-    <span><strong>Closing Date:</strong> ${deadlineText}</span>
+    <span><strong>Deadline:</strong> ${deadlineText}</span>
     <span class="score-badge">${escapeHtml(assessmentView(job).label)}<br><small>${escapeHtml(assessmentView(job).counts)}</small></span>
   `;
 
@@ -239,7 +239,7 @@ function openJobModal(job) {
   const applyBtn = document.getElementById('modal-apply-btn');
   applyBtn.setAttribute('data-job-id', job.job_posting_id);
   applyBtn.disabled = false;
-  applyBtn.textContent = 'Apply to Position';
+  applyBtn.textContent = 'Submit application';
 
   document.getElementById('modal-save-slot').replaceChildren(SavedJobs.button(job.job_posting_id));
   modal.classList.add('is-open');

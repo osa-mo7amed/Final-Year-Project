@@ -3,7 +3,7 @@ async function fetchRecommendations(userId) {
   const start = performance.now();
   const {data,error} = await supabaseClient.rpc('calculate_recommendations_for_user', {p_user_id:userId});
   const elapsed = performance.now()-start;
-  if (error) throw new Error('Recommendations could not be loaded. Please retry.');
+  if (error) throw new Error('Recommendations could not be loaded. Reload the page to try again.');
   window.internmatchLastRecommendationMs = elapsed;
   return (data || []).map(job => ({...job,
     match_score: job.match_score == null ? null : Number(job.match_score),
@@ -23,10 +23,10 @@ function assessmentView(job) {
     insufficient,
     label: insufficient ? 'Insufficient requirements to assess'
       : `${Number(job.match_score).toFixed(2)}% compatibility${required === 0 ? ' — Limited assessment (preferred skills only)' : ''}`,
-    counts: `Required: ${mr}/${required} matched${required === 0 ? ' (not mapped; unknown)' : ''}. Preferred: ${mp}/${preferred} matched${preferred === 0 ? ' (not mapped; unknown)' : ''}.`,
-    gapMessage: insufficient ? 'Skill gaps are unknown because no assessable requirements are mapped. Review the employer listing.'
-      : required === 0 ? 'Only preferred skills were assessed. Mandatory requirements and their gaps are unknown. Review the employer listing.'
-      : 'No gaps among mapped skills. Unmapped requirements and experience are not assessed. Review the employer listing.'
+    counts: `Required: ${mr}/${required} matched${required === 0 ? ' (not listed; unknown)' : ''}. Preferred: ${mp}/${preferred} matched${preferred === 0 ? ' (not listed; unknown)' : ''}.`,
+    gapMessage: insufficient ? 'Skill gaps are unknown because no skill requirements are listed for comparison. Review the employer listing.'
+      : required === 0 ? 'Only preferred skills were assessed. Required skills and their gaps are unknown. Review the employer listing.'
+      : 'All listed skills are in your profile. Other requirements and experience are not assessed. Review the employer listing.'
   };
 }
 
