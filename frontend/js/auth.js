@@ -75,7 +75,7 @@ async function handleRegister(event) {
     email,
     password,
     options: {
-      emailRedirectTo: new URL('profile.html', location.href).href,
+      emailRedirectTo: new URL('/frontend/pages/profile.html', location.href).href,
       data: {
         full_name: fullName,
         role: role,
@@ -105,7 +105,7 @@ async function handleRegister(event) {
   showAlert(alertBox, 'Account created successfully! Check your email to verify your account, then sign in.', 'success');
   form.reset();
   setTimeout(() => {
-    window.location.href = 'login.html';
+    window.location.href = '/login';
   }, 2500);
   } catch (err) {
     showAlert(alertBox, AUTH_CONNECTION_MESSAGE);
@@ -172,7 +172,7 @@ async function handleLogin(event) {
   const effectiveRole = resolveEffectiveRole(userRow, data.user);
 
   // Role-based routing: Admin -> admin-dashboard.html (Figure 4.3 / TC-2.2), Student -> dashboard.html
-  window.location.href = effectiveRole === 'Admin' ? 'admin-dashboard.html' : 'dashboard.html';
+  window.location.href = effectiveRole === 'Admin' ? '/admin' : '/dashboard';
   } catch (err) {
     showAlert(alertBox, AUTH_CONNECTION_MESSAGE);
   } finally { setLoading(submitBtn, false, 'Sign In'); }
@@ -193,7 +193,7 @@ async function handleLogout() {
   try {
     const {error} = await supabaseClient.auth.signOut();
     if (error) throw error;
-    window.location.replace('login.html');
+    window.location.replace('/login');
   } catch { alert('Sign out failed. Please retry.'); }
 }
 
@@ -203,26 +203,26 @@ async function handleLogout() {
 async function requireAuth(requiredRole = null) {
   try {
   const {data:{session},error} = await supabaseClient.auth.getSession();
-  if (error) { window.location.replace('login.html?reason=service'); return null; }
-  if (!session) { window.location.replace('login.html'); return null; }
+  if (error) { window.location.replace('/login?reason=service'); return null; }
+  if (!session) { window.location.replace('/login'); return null; }
   const {data:userRow,error:userError} = await supabaseClient.from('users')
     .select('role,full_name,account_status').eq('id',session.user.id).maybeSingle();
-  if (userError) {window.location.replace('login.html?reason=service');return null;}
+  if (userError) {window.location.replace('/login?reason=service');return null;}
   if (!userRow || userRow.account_status !== 'Active' || !resolveEffectiveRole(userRow)) {
     await supabaseClient.auth.signOut({scope:'local'});
-    window.location.replace('login.html?reason=account'); return null;
+    window.location.replace('/login?reason=account'); return null;
   }
-  if (requiredRole && userRow.role !== requiredRole) {window.location.replace('dashboard.html');return null;}
+  if (requiredRole && userRow.role !== requiredRole) {window.location.replace('/dashboard');return null;}
   return {session,profile:userRow};
   } catch {
-    window.location.replace('login.html?reason=service');
+    window.location.replace('/login?reason=service');
     return null;
   }
 }
 
 // Public entry points should resume an existing session, not ask for credentials again.
 // The SDK restores/refreshes storage; database status and role still gate navigation.
-async function resumeSavedSession(pageDirectory = '') {
+async function resumeSavedSession() {
   const button = document.getElementById('submit-btn');
   if (button) button.disabled = true;
   try {
@@ -238,7 +238,7 @@ async function resumeSavedSession(pageDirectory = '') {
       if (box) showAlert(box,'This account is unavailable. Please contact the administrator.');
       return;
     }
-    window.location.replace(pageDirectory + (row.role === 'Admin' ? 'admin-dashboard.html' : 'dashboard.html'));
+    window.location.replace((row.role === 'Admin' ? '/admin' : '/dashboard'));
   } catch {
     const box = document.getElementById('form-alert');
     if (box) showAlert(box,AUTH_CONNECTION_MESSAGE);

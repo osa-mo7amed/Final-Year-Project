@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InternMatch | Sign In</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="/frontend/css/styles.css" />
 
-  <link rel="stylesheet" href="../css/experience.css" />
-  <script src="../js/experience.js" defer></script>
+  <link rel="stylesheet" href="/frontend/css/experience.css" />
+  <script src="/frontend/js/experience.js" defer></script>
 </head>
 <body>
 
-<div class="auth-wrapper"><aside class="auth-story"><img src="../assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="../../index.html" class="brand-logo"><span class="brand-artwork"><img src="../assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Big ambitions.<br><em>Brighter beginnings.</em></h1><p>Your skills are the starting point. Let’s find the opportunities that help you turn them into something meaningful.</p></div></aside>
-  <main class="auth-card" id="main-content"><a href="../../index.html" class="auth-back">← Back to home</a>
+<div class="auth-wrapper"><aside class="auth-story"><img src="/frontend/assets/career-2-1280.jpg" alt="" width="1280" height="720"><a href="/" class="brand-logo"><span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span></a><div class="auth-story-copy"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Big ambitions.<br><em>Brighter beginnings.</em></h1><p>Your skills are the starting point. Let’s find the opportunities that help you turn them into something meaningful.</p></div></aside>
+  <main class="auth-card" id="main-content"><a href="/" class="auth-back">← Back to home</a>
     <h2 style="font-size: 1.65rem;">Welcome back</h2>
     <p style="color: var(--im-text-muted); font-size: 0.92rem; margin-top: 6px; margin-bottom: 26px;">
       Sign in to access your personalised career dashboard
@@ -31,7 +31,7 @@
       <div class="form-group">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <label class="form-label" for="password">Password</label>
-          <a href="login.html" id="forgot-password" style="font-size: 0.8rem; color: #a5b4fc;">Forgot password?</a>
+          <a href="/login" id="forgot-password" style="font-size: 0.8rem; color: #a5b4fc;">Forgot password?</a>
         </div>
         <input type="password" id="password" name="password" autocomplete="current-password" class="form-control" placeholder="••••••••" required />
       </div>
@@ -40,13 +40,13 @@
     </form>
 
     <div style="text-align: center; margin-top: 26px; font-size: 0.88rem; color: var(--im-text-muted);">
-      Don't have an account? <a href="register.html" style="font-weight: 600; color: #a5b4fc;">Register Now</a>
+      Don't have an account? <a href="/register" style="font-weight: 600; color: #a5b4fc;">Register Now</a>
     </div>
   </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
-<script src="../js/supabase-config.js"></script>
-<script src="../js/auth.js"></script>
+<script src="/frontend/js/supabase-config.js"></script>
+<script src="/frontend/js/auth.js"></script>
 <script>
   document.getElementById('login-form').addEventListener('submit', handleLogin);
   resumeSavedSession();
@@ -55,7 +55,7 @@
     const box=document.getElementById('form-alert');
     if(!email || !document.getElementById('email').checkValidity()) return showAlert(box,'Enter your email address first.');
     try {
-      const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:new URL('reset-password.html',location.href).href});
+      const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:new URL('/frontend/pages/reset-password.html',location.href).href});
       if(error) throw error;
       showAlert(box,'If the address is registered, a recovery link will be sent. Check your inbox.','success');
     }catch {showAlert(box,'Recovery could not be requested. Please retry later.');}

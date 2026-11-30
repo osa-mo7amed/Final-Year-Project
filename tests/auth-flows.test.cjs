@@ -4,7 +4,7 @@ test('saved sessions resume from home and login using the database role',async()
  for(const role of ['Student','Graduate','Admin'])for(const prefix of ['', 'frontend/pages/']){
   const s=setup();s.row({role,account_status:'Active'});
   await s.ctx.resumeSavedSession(prefix);
-  assert.deepEqual(s.redirects,[prefix+(role==='Admin'?'admin-dashboard.html':'dashboard.html')]);
+  assert.deepEqual(s.redirects,[(role==='Admin'?'/admin':'/dashboard')]);
   assert.equal(s.el('submit-btn').disabled,false);
  }
 });
@@ -25,7 +25,7 @@ test('temporary account lookup errors preserve the session in login, guard and r
   s.ctx.supabaseClient.from=()=>({select(){return this},eq(){return this},maybeSingle:async()=>({data:null,error:Error('offline')})});
   await s.ctx[action](action==='handleLogin'?s.event:undefined);
   assert.equal(signedOut,0);
-  assert.deepEqual(s.redirects,action==='requireAuth'?['login.html?reason=service']:[]);
+  assert.deepEqual(s.redirects,action==='requireAuth'?['/login?reason=service']:[]);
  }
 });
 test('session restoration failures preserve stored credentials and allow retry',async()=>{
@@ -89,14 +89,14 @@ test('login refuses missing, inactive and invalid-role account rows',async()=>{
  }
 });
 test('login uses database role for routing',async()=>{
- for(const role of ['Student','Graduate','Admin']){const s=setup();s.row({role,account_status:'Active'});await s.ctx.handleLogin(s.event);assert.equal(s.ctx.location.href,role==='Admin'?'admin-dashboard.html':'dashboard.html');}
+ for(const role of ['Student','Graduate','Admin']){const s=setup();s.row({role,account_status:'Active'});await s.ctx.handleLogin(s.event);assert.equal(s.ctx.location.href,role==='Admin'?'/admin':'/dashboard');}
 });
 test('logout reported and thrown errors do not claim successful redirect',async()=>{
  for(const thrown of [false,true]){const s=setup();s.auth.signOut=async()=>{if(thrown)throw Error('offline');return {error:Error('offline')}};await s.ctx.handleLogout();assert.equal(s.redirects.length,0);assert.match(s.alerts[0],/failed/);}
- const s=setup();await s.ctx.handleLogout();assert.deepEqual(s.redirects,['login.html']);
+ const s=setup();await s.ctx.handleLogout();assert.deepEqual(s.redirects,['/login']);
 });
 test('guard returns null and redirects after session or profile transport failure',async()=>{
- for(const where of ['session','profile']){const s=setup();if(where==='session')s.auth.getSession=async()=>{throw Error('offline')};else s.ctx.supabaseClient.from=()=>{throw Error('offline')};assert.equal(await s.ctx.requireAuth(),null);assert.deepEqual(s.redirects,['login.html?reason=service']);}
+ for(const where of ['session','profile']){const s=setup();if(where==='session')s.auth.getSession=async()=>{throw Error('offline')};else s.ctx.supabaseClient.from=()=>{throw Error('offline')};assert.equal(await s.ctx.requireAuth(),null);assert.deepEqual(s.redirects,['/login?reason=service']);}
 });
 test('recovery prevents update for short, mismatched and absent-session cases',async()=>{
  for(const mode of ['short','mismatch','no-session']){const s=setup();let writes=0;s.auth.updateUser=async()=>{writes++;return {}};s.el('password').value=mode==='short'?'short':'test-only-password';s.el('confirmPassword').value=mode==='mismatch'?'different':s.el('password').value;if(mode==='no-session')s.auth.getSession=async()=>({data:{session:null}});s.load('frontend/js/recovery.js');await s.handlers['recovery-form:submit'](s.event);assert.equal(writes,0);assert.equal(s.el('submit-btn').disabled,false);}

@@ -84,7 +84,7 @@ async function initJobSelector() {
   catch (error) { resetAnalysis(error.message); return; }
   select.innerHTML = '<option value="">Choose a saved job…</option>';
   if (!rows.length) {
-    document.getElementById('analysis-state').innerHTML = 'No saved jobs yet. <a href="search.html">Explore jobs</a> to save an opportunity for analysis.';
+    document.getElementById('analysis-state').innerHTML = 'No saved jobs yet. <a href="/jobs">Explore jobs</a> to save an opportunity for analysis.';
     return;
   }
   rows.forEach(row => {
@@ -99,7 +99,7 @@ async function initJobSelector() {
     if (currentJobId) analyzeJob(currentJobId); else { ++analysisRequest; resetAnalysis('Choose a saved job to inspect alignment.'); }
   };
   if (!rows.some(row => SavedJobs.availability(row.job_postings) === 'Available')) {
-    document.getElementById('analysis-state').innerHTML = 'Your saved jobs are closed or expired. <a href="search.html">Explore jobs</a> for available opportunities.';
+    document.getElementById('analysis-state').innerHTML = 'Your saved jobs are closed or expired. <a href="/jobs">Explore jobs</a> for available opportunities.';
   }
 }
 

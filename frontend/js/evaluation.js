@@ -2,7 +2,7 @@ document.getElementById('run-eval-btn').addEventListener('click',async()=>{
   const btn=document.getElementById('run-eval-btn');btn.disabled=true;
   const body=document.getElementById('eval-table-body');body.textContent='Loading saved results…';
   try {
-    const response=await fetch('../../evaluation/results/synthetic-v1.json');
+    const response=await fetch('/evaluation/results/synthetic-v1.json');
     if(!response.ok)throw new Error('Run node evaluation/benchmark_accuracy.js first.');
     const report=await response.json();
     body.textContent='';

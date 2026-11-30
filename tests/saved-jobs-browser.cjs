@@ -36,6 +36,8 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'application/javascript',body:`(${mockSDK.toString()})();`}));
   const go=name=>page.goto(`http://localhost:8084/frontend/pages/${name}.html`);
   await go('dashboard');
+  assert.equal(new URL(page.url()).pathname,'/dashboard');
+  await page.reload();
   const save=page.locator('[data-save-job="1"]'); await save.waitFor();
   await save.click(); await page.waitForFunction(()=>document.querySelector('[data-save-job="1"]').textContent.includes('Saved'));
   assert.equal(await page.evaluate(()=>window.applied||0),0);
@@ -51,7 +53,7 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   assert.equal(await page.locator('#header-apply-btn').isDisabled(),true);
   await go('skill-analysis'); // Empty direct navigation.
   await page.waitForFunction(()=>document.getElementById('analysis-state').textContent.includes('No saved jobs'));
-  assert.equal(await page.locator('#analysis-state a').getAttribute('href'),'search.html');
+  assert.equal(await page.locator('#analysis-state a').getAttribute('href'),'/jobs');
   await page.goto('http://localhost:8084/frontend/pages/skill-analysis.html?job_id=2');
   await page.locator('#analysis-results').waitFor({state:'visible'});
   const saveBounds=await page.locator('#analysis-save-slot button').boundingBox();
@@ -98,6 +100,10 @@ test('save controls persist across pages; direct analysis uses saves; unavailabl
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-saves')).includes(2)));
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+  await page.goto('http://localhost:8084/frontend/pages/reset-password.html?code=test#type=recovery');
+  assert.equal(new URL(page.url()).pathname,'/reset-password');
+  assert.equal(new URL(page.url()).search,'?code=test');
+  assert.equal(new URL(page.url()).hash,'#type=recovery');
   assert.deepEqual(errors,[]);
  } finally {await browser?.close();server.kill();}
 });

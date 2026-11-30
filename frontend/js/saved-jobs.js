@@ -111,7 +111,7 @@ const SavedJobs = (() => {
     container.textContent = 'Loading saved jobs…';
     try {
       const rows = await list(); container.replaceChildren();
-      if (!rows.length) container.innerHTML = '<p>No saved jobs yet. <a href="search.html">Explore jobs</a> and save opportunities here.</p>';
+      if (!rows.length) container.innerHTML = '<p>No saved jobs yet. <a href="/jobs">Explore jobs</a> and save opportunities here.</p>';
       rows.forEach(row => {
         const job = row.job_postings, state = availability(job);
         const card = document.createElement('article'); card.className = 'job-card';
@@ -124,7 +124,7 @@ const SavedJobs = (() => {
         }
         const analysis = document.createElement(state === 'Available' ? 'a' : 'button');
         analysis.className = 'btn btn-secondary'; analysis.textContent = 'Skill Analysis';
-        if (state === 'Available') analysis.href = `skill-analysis.html?job_id=${row.job_posting_id}`;
+        if (state === 'Available') analysis.href = `/skill-analysis?job_id=${row.job_posting_id}`;
         else { analysis.disabled = true; analysis.title = `${state}: analysis unavailable`; }
         actions.append(analysis, button(row.job_posting_id)); card.append(title, meta, status, actions); container.append(card);
       });

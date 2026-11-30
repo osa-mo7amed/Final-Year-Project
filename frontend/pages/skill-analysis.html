@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InternMatch | Skill Analysis</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/frontend/assets/favicon.svg">
   <meta name="theme-color" content="#123e38">
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/experience.css" />
-  <script src="../js/experience.js" defer></script>
+  <link rel="stylesheet" href="/frontend/css/styles.css" />
+  <link rel="stylesheet" href="/frontend/css/experience.css" />
+  <script src="/frontend/js/experience.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -17,13 +17,13 @@
   <!-- Sidebar Navigation -->
   <aside class="app-sidebar">
     <div class="brand-logo">
-      <span class="brand-artwork"><img src="../assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span>
+      <span class="brand-artwork"><img src="/frontend/assets/internmatch-logo-transparent.png" alt="InternMatch" width="500" height="500"></span>
     </div>
     <ul class="nav-menu">
-      <li><a href="dashboard.html" class="nav-link"><span>📊</span> Dashboard</a></li>
-      <li><a href="profile.html" class="nav-link"><span>👤</span> My Profile</a></li>
-      <li><a href="skill-analysis.html" class="nav-link active"><span>📈</span> Skill Analysis</a></li>
-      <li><a href="search.html" class="nav-link"><span>🔍</span> Search Jobs</a></li>
+      <li><a href="/dashboard" class="nav-link"><span>📊</span> Dashboard</a></li>
+      <li><a href="/profile" class="nav-link"><span>👤</span> My Profile</a></li>
+      <li><a href="/skill-analysis" class="nav-link active"><span>📈</span> Skill Analysis</a></li>
+      <li><a href="/jobs" class="nav-link"><span>🔍</span> Search Jobs</a></li>
     </ul>
     <div class="sidebar-tip"><strong>A little progress, every day.</strong>Keep your skills up to date. Your next opportunity starts with you.</div>
     <div class="sidebar-user">
@@ -48,7 +48,7 @@
 
     <div class="main-content">
 <p class="data-notice" role="note">Educational prototype: sample postings are not verified current vacancies. Scores indicate profile compatibility, not hiring probability.</p>
-<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">TURN INSIGHT INTO PROGRESS</span><h1>Know your strengths. Grow your potential.</h1><p>Understand how you fit, identify your next learning goals, and move forward with a clear plan.</p></div><img src="../assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
+<section class="workspace-hero" aria-label="Page introduction"><div class="workspace-hero-copy"><span class="eyebrow">TURN INSIGHT INTO PROGRESS</span><h1>Know your strengths. Grow your potential.</h1><p>Understand how you fit, identify your next learning goals, and move forward with a clear plan.</p></div><img src="/frontend/assets/career-3-640.jpg" width="640" height="360" alt="" /></section>
       <div id="analysis-alert" class="alert-toast"></div>
 
       <!-- Job Selector if opened directly without query param -->
@@ -151,10 +151,10 @@
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
-<script src="../js/supabase-config.js"></script>
-<script src="../js/auth.js"></script>
-<script src="../js/recommendations.js"></script>
-<script src="../js/saved-jobs.js"></script>
-<script src="../js/skill-analysis.js"></script>
+<script src="/frontend/js/supabase-config.js"></script>
+<script src="/frontend/js/auth.js"></script>
+<script src="/frontend/js/recommendations.js"></script>
+<script src="/frontend/js/saved-jobs.js"></script>
+<script src="/frontend/js/skill-analysis.js"></script>
 </body>
 </html>

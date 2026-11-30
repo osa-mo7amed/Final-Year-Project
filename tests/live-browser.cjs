@@ -44,9 +44,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
     const durations=[];
     for(let n=0;n<20;n++){const t=performance.now();await student.goto(root+'dashboard.html');await student.locator('.job-card').filter({hasText:title}).waitFor();durations.push(performance.now()-t);}
     await student.screenshot({path:output+'/dashboard.png',fullPage:true});
-    await student.locator('#logout-btn').click();await student.waitForURL('**/login.html');await student.goto(root+'profile.html');await student.waitForURL('**/login.html');checks.push('Logout and protected-page redirect');
+    await student.locator('#logout-btn').click();await student.waitForURL('**/login');await student.goto(root+'profile.html');await student.waitForURL('**/login');checks.push('Logout and protected-page redirect');
     admin.on('dialog',d=>d.accept());await admin.locator('.delete-job-btn').click();await admin.waitForFunction(()=>document.getElementById('admin-alert').textContent.includes('archived'));
-    checks.push('Admin archives synthetic posting');await admin.locator('#logout-btn').click();await admin.waitForURL('**/login.html');
+    checks.push('Admin archives synthetic posting');await admin.locator('#logout-btn').click();await admin.waitForURL('**/login');
     const sorted=[...durations].sort((a,b)=>a-b);const report={testedAt:new Date().toISOString(),environment:'Headless Edge, real Supabase Auth/REST, dedicated synthetic accounts and posting',checks,errors,score,profileSaveMs,
       recommendationPageMs:{description:'Navigation start to synthetic recommendation card visible; same browser context, includes route guard, profile fetch, RPC and rendering; 20 sequential runs, no concurrent load',runs:durations,mean:durations.reduce((s,x)=>s+x,0)/20,median:(sorted[9]+sorted[10])/2,p95:sorted[18],max:sorted[19],within3s:durations.filter(x=>x<=3000).length}};
     fs.writeFileSync('docs/evidence/live-browser.json',JSON.stringify(report,null,2));console.log(JSON.stringify({...report,recommendationPageMs:{...report.recommendationPageMs,runs:undefined}},null,2));assert.equal(errors.length,0);

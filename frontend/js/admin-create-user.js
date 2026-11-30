@@ -5,7 +5,7 @@ document.getElementById('create-user-form').addEventListener('submit',async even
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'internmatch-account-creation'}});
   try{
     const {data,error}=await client.auth.signUp({email:form.elements.newEmail.value.trim(),password:form.elements.newPassword.value,
-      options:{emailRedirectTo:new URL('profile.html',location.href).href,data:{full_name:form.elements.newName.value.trim(),role:form.elements.newRole.value,field_of_study:form.elements.newField.value.trim()}}});
+      options:{emailRedirectTo:new URL('/frontend/pages/profile.html',location.href).href,data:{full_name:form.elements.newName.value.trim(),role:form.elements.newRole.value,field_of_study:form.elements.newField.value.trim()}}});
     if(error)throw error;
     if(data?.user?.identities?.length===0){showToast('This address may already be registered. No role changes were made.','info');return;}
     showToast(data.session?'Account created. Email confirmation is disabled in this environment.':'Account registration submitted. The user must verify their email before signing in.','success');

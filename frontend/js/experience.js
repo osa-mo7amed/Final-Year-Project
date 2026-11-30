@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const icons = {
-    'dashboard.html': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-    'profile.html': '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
-    'skill-analysis.html': '<path d="M4 20h17M5 16l5-5 4 3 6-10M15 4h5v5"/>',
-    'search.html': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'
+    '/dashboard': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    '/profile': '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+    '/skill-analysis': '<path d="M4 20h17M5 16l5-5 4 3 6-10M15 4h5v5"/>',
+    '/jobs': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'
   };
   document.querySelectorAll('.nav-link').forEach(link => {
     const path = icons[link.getAttribute('href')];

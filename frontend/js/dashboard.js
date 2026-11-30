@@ -141,7 +141,7 @@ async function generateAndRenderRecommendations() {
       <div class="job-meta-row" style="align-items: center; justify-content: space-between; margin-bottom: 0;">
         <span>${escapeHtml(job.job_type)} · Closes ${deadlineText}</span>
         <div class="saved-job-actions">
-          <a href="skill-analysis.html?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">Skill Analysis</a>
+          <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">Skill Analysis</a>
           <button class="btn btn-outline view-details-btn" data-id="${job.job_posting_id}" style="font-size: 0.82rem; padding: 6px 14px;">View Details</button>
         </div>
       </div>
@@ -235,7 +235,7 @@ function openJobModal(job) {
     skillsContainer.appendChild(chip);
   });
 
-  document.getElementById('modal-analysis-link').href = `skill-analysis.html?job_id=${job.job_posting_id}`;
+  document.getElementById('modal-analysis-link').href = `/skill-analysis?job_id=${job.job_posting_id}`;
   const applyBtn = document.getElementById('modal-apply-btn');
   applyBtn.setAttribute('data-job-id', job.job_posting_id);
   applyBtn.disabled = false;

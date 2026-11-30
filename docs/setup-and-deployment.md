@@ -12,7 +12,26 @@ environment. RLS and RPC authorization protect data; hiding the public key is no
 Set Auth Site URL and allowed redirect URLs to the intended origin, including
 `http://127.0.0.1:8080/frontend/pages/profile.html` and `.../reset-password.html` for local development.
 Enable email confirmations and configure mail delivery. Verify registration and recovery in a real inbox.
-No new public deployment was published during this work.
+The Render web service uses `node scripts/serve.cjs`. It resolves the clean routes
+defined in `scripts/routes.cjs` directly, including on refresh; no static-host fallback
+or client-side URL masking is needed.
+
+## Public URLs
+
+Use `/dashboard`, `/profile`, `/jobs`, `/skill-analysis`, `/login`, `/register`,
+`/reset-password`, `/admin`, `/admin/jobs`, `/admin/users`, and `/evaluation`.
+Legacy `/frontend/pages/*.html` bookmarks and root `.html` aliases permanently
+redirect (HTTP 308) to the matching clean route. Query strings such as `job_id`
+are preserved. Assets use root-relative paths so nested admin routes work.
+Unknown routes return 404 rather than the home page.
+
+Email verification/recovery requests retain the existing allowlisted callback
+paths `/frontend/pages/profile.html` and `/frontend/pages/reset-password.html`.
+The server redirects them to `/profile` and `/reset-password`; browsers preserve
+the auth fragment and the server preserves the query. This avoids invalidating
+existing email links or changing Supabase configuration merely for cosmetic URLs.
+
+Run `node --test tests/routes.test.cjs` to verify routing, assets, redirects and 404s.
 
 ## Fresh database
 

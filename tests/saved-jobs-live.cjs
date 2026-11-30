@@ -48,7 +48,7 @@ insert into auth.identities(provider_id,user_id,identity_data,provider,created_a
   const root='http://localhost:8085/frontend/pages/';
   await page.goto(root+'login.html');
   await page.locator('#email').fill(accounts[0].email);await page.locator('#password').fill(accounts[0].password);
-  await page.locator('button[type="submit"]').click();await page.waitForURL('**/dashboard.html');
+  await page.locator('button[type="submit"]').click();await page.waitForURL('**/dashboard');
   const save=page.locator(`[data-save-job="${job.job_posting_id}"]`);await save.waitFor();assert.match(await save.innerText(),/Saved/);
   await page.goto(root+'profile.html');await page.locator('#saved-jobs-list h3').waitFor();
   assert.equal(await page.locator('#saved-jobs-list h3').innerText(),job.title);
@@ -59,9 +59,9 @@ insert into auth.identities(provider_id,user_id,identity_data,provider,created_a
   await page.goto(root+'skill-analysis.html?job_id='+other.job_posting_id);await page.locator('#analysis-results').waitFor({state:'visible'});
   await page.locator('#analysis-save-slot button').click();await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button').textContent.includes('Saved'));
   await page.reload();await page.waitForFunction(()=>document.querySelector('#analysis-save-slot button')?.textContent.includes('Saved'));
-  await page.locator('#logout-btn').click();await page.waitForURL('**/login.html');
+  await page.locator('#logout-btn').click();await page.waitForURL('**/login');
   await page.locator('#email').fill(accounts[0].email);await page.locator('#password').fill(accounts[0].password);
-  await page.locator('button[type="submit"]').click();await page.waitForURL('**/dashboard.html');
+  await page.locator('button[type="submit"]').click();await page.waitForURL('**/dashboard');
   await page.locator(`[data-save-job="${other.job_posting_id}"]`).waitFor();
   assert.match(await page.locator(`[data-save-job="${other.job_posting_id}"]`).innerText(),/Saved/);
   assert.deepEqual((await request('/rest/v1/applications?select=*','GET',null,tokens[0])).data,[]);

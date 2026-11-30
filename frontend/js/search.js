@@ -237,7 +237,7 @@ function renderJobResults(jobs) {
           </div>
 
           <div style="display: flex; justify-content: flex-end;">
-            <a href="skill-analysis.html?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 16px;">View</a>
+            <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 16px;">View</a>
           </div>
         </div>
       </div>

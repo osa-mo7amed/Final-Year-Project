@@ -8,7 +8,7 @@ function authContext(row,session={user:{id:'test',user_metadata:{role:'Admin'}}}
 test('frontend role cannot be elevated through metadata',async()=>{
   const {ctx,redirects}=authContext({role:'Student',account_status:'Active'});
   assert.equal(ctx.resolveEffectiveRole({role:'Student'},{user_metadata:{role:'Admin'}}),'Student');
-  assert.equal(await ctx.requireAuth('Admin'),null);assert.equal(redirects[0],'dashboard.html');
+  assert.equal(await ctx.requireAuth('Admin'),null);assert.equal(redirects[0],'/dashboard');
 });
 test('frontend protected route fails closed for absent/inactive account and no session',async()=>{
   for(const [row,session]of [[null,undefined],[{role:'Student',account_status:'Inactive'},undefined],[{},null]]){
