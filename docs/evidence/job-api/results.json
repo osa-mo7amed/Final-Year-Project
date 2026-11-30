@@ -1,0 +1,65 @@
+{
+  "environment": "Local Microsoft Edge; synthetic API/Supabase fixtures; no live writes",
+  "checks": [
+    {
+      "route": "/admin/imports",
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/jobs",
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/skill-analysis?job_id=1",
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/profile",
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/admin/imports",
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/jobs",
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/skill-analysis?job_id=1",
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "route": "/profile",
+      "width": 390,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

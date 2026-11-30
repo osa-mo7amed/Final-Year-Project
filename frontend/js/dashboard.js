@@ -117,7 +117,7 @@ async function generateAndRenderRecommendations() {
       : (job.skills || []);
 
     skillsList.slice(0, 6).forEach(s => {
-      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name || s)}</span>`;
+      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name || s)} · ${s.is_required?'Required':'Preferred'}</span>`;
     });
 
     const assessment = assessmentView(job);
@@ -148,6 +148,7 @@ async function generateAndRenderRecommendations() {
     `;
 
     card.querySelector('.job-meta-row > div').prepend(SavedJobs.button(job.job_posting_id));
+    if(externalSource(job))card.appendChild(jobSourceNotice(job));
     container.appendChild(card);
   });
 }
@@ -179,9 +180,12 @@ function setupDashboardEvents() {
     const btn = document.getElementById('modal-apply-btn');
     const jobId = btn.getAttribute('data-job-id');
     if (!jobId) return;
+    const selectedJob=rankedJobs.find(j=>j.job_posting_id===Number(jobId));
+    if(selectedJob && openExternalApplication(selectedJob))return;
+    if(selectedJob?.source_lookup_failed){showDashboardToast('Source details could not be verified. Reload and try again.','error');return;}
 
     btn.disabled = true;
-    btn.textContent = 'Submitting…';
+    btn.textContent = 'Recording…';
 
     const { error } = await supabaseClient
       .from('applications')
@@ -204,7 +208,7 @@ function setupDashboardEvents() {
     }
 
     btn.disabled = false;
-    btn.textContent = 'Submit application';
+    btn.textContent = 'Record application locally';
   });
 }
 
@@ -213,6 +217,9 @@ function openJobModal(job) {
   document.getElementById('modal-job-title').textContent = job.title;
   document.getElementById('modal-company').textContent = `${job.company} · ${job.location}`;
   document.getElementById('modal-desc').textContent = job.description;
+  document.getElementById('modal-source-notice')?.remove();
+  const sourceNotice=jobSourceNotice(job);sourceNotice.id='modal-source-notice';
+  document.getElementById('modal-desc').after(sourceNotice);
 
   const deadlineText = job.deadline
     ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -231,15 +238,15 @@ function openJobModal(job) {
   skillsList.forEach(s => {
     const chip = document.createElement('span');
     chip.className = 'tag-chip';
-    chip.textContent = s.skill_name || s;
+    chip.textContent = `${s.skill_name || s} · ${s.is_required?'Required':'Preferred'}`;
     skillsContainer.appendChild(chip);
   });
 
   document.getElementById('modal-analysis-link').href = `/skill-analysis?job_id=${job.job_posting_id}`;
   const applyBtn = document.getElementById('modal-apply-btn');
   applyBtn.setAttribute('data-job-id', job.job_posting_id);
-  applyBtn.disabled = false;
-  applyBtn.textContent = 'Submit application';
+  applyBtn.disabled = job.source_lookup_failed && !externalSource(job);
+  applyBtn.textContent = externalApplyLabel(job);
 
   document.getElementById('modal-save-slot').replaceChildren(SavedJobs.button(job.job_posting_id));
   modal.classList.add('is-open');

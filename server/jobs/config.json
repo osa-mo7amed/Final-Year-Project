@@ -1,0 +1,9 @@
+{
+  "countries": [{"code":"my","name":"Malaysia"}],
+  "regions": [],
+  "roleFamilies": ["computing", "engineering", "business"],
+  "queries": ["software internship", "engineering internship", "business graduate"],
+  "maxPages": 2,
+  "maxRequestsPerRun": 6,
+  "monthlyBudget": 150
+}

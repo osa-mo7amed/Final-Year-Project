@@ -3,6 +3,10 @@
 Student/graduate internship and entry-level job matching with explainable compatibility scores.
 Vanilla HTML/CSS/JavaScript, Supabase Auth, PostgREST and PostgreSQL. No build step or Edge Functions.
 
+The Node server now includes a server-only JSearch import integration and administrator
+preview at `/admin/imports`. The database migration is applied; publication remains disabled. See
+[setup, review artifacts and deployment gates](docs/job-api-integration.md).
+
 ## Run
 
 Requires Node.js 22+ and pnpm. From this directory:

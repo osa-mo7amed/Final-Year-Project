@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Kuala_Lumpur",
+  "project_id": "uszwimitxmzqwtqlugxx",
+  "migration_local": "20261130181038_job_api_imports.sql",
+  "migration_hosted": "20261130230556_job_api_imports",
+  "existing_data_preserved": true,
+  "before": [
+    {
+      "name": "job_postings",
+      "n": 35,
+      "fingerprint": "572d27e8f4c4ff195683bbb1f87129dc"
+    },
+    {
+      "name": "job_skills",
+      "n": 164,
+      "fingerprint": "35f4fe71209f4fc8fdde0b512e086cd4"
+    },
+    {
+      "name": "users",
+      "n": 5,
+      "fingerprint": "9522bda1dbe9330938accb164f6a13e9"
+    },
+    {
+      "name": "profiles",
+      "n": 5,
+      "fingerprint": "076ace097814777019ee476625324372"
+    },
+    {
+      "name": "profile_skills",
+      "n": 22,
+      "fingerprint": "65f37f93cc1cf093e2eef66ce526000f"
+    },
+    {
+      "name": "skills",
+      "n": 89,
+      "fingerprint": "e492f300d8a3c9fce7a2569702b9dd61"
+    },
+    {
+      "name": "applications",
+      "n": 1,
+      "fingerprint": "efa1ac312b1c29136d79dd2f403fd6db"
+    },
+    {
+      "name": "saved_jobs",
+      "n": 2,
+      "fingerprint": "ba53e28b19718ad653db7730955b3ef1"
+    },
+    {
+      "name": "recommendations",
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "name": "score_function",
+      "n": 1,
+      "fingerprint": "f514b3dacba87a385324fcfaa82921b7"
+    }
+  ],
+  "after": [
+    {
+      "name": "job_postings",
+      "n": 35,
+      "fingerprint": "572d27e8f4c4ff195683bbb1f87129dc"
+    },
+    {
+      "name": "job_skills",
+      "n": 164,
+      "fingerprint": "35f4fe71209f4fc8fdde0b512e086cd4"
+    },
+    {
+      "name": "users",
+      "n": 5,
+      "fingerprint": "9522bda1dbe9330938accb164f6a13e9"
+    },
+    {
+      "name": "profiles",
+      "n": 5,
+      "fingerprint": "076ace097814777019ee476625324372"
+    },
+    {
+      "name": "profile_skills",
+      "n": 22,
+      "fingerprint": "65f37f93cc1cf093e2eef66ce526000f"
+    },
+    {
+      "name": "skills",
+      "n": 89,
+      "fingerprint": "e492f300d8a3c9fce7a2569702b9dd61"
+    },
+    {
+      "name": "applications",
+      "n": 1,
+      "fingerprint": "efa1ac312b1c29136d79dd2f403fd6db"
+    },
+    {
+      "name": "saved_jobs",
+      "n": 2,
+      "fingerprint": "ba53e28b19718ad653db7730955b3ef1"
+    },
+    {
+      "name": "recommendations",
+      "n": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "name": "score_function",
+      "n": 1,
+      "fingerprint": "f514b3dacba87a385324fcfaa82921b7"
+    }
+  ],
+  "verification": [
+    {
+      "verification": {
+        "rls": {
+          "job_import_runs": true,
+          "job_import_budget": true,
+          "job_import_sources": true,
+          "job_import_candidates": true
+        },
+        "runs": 0,
+        "grants": [
+          {
+            "function": "expire_imported_jobs",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          },
+          {
+            "function": "finish_job_import",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          },
+          {
+            "function": "publish_job_import",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          },
+          {
+            "function": "reserve_job_import_request",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          },
+          {
+            "function": "review_job_import",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          },
+          {
+            "function": "start_job_import",
+            "admin_guard": true,
+            "anonymous_execute": false,
+            "authenticated_execute": true
+          }
+        ],
+        "sources": 0,
+        "candidates": 0,
+        "publication_enabled": false,
+        "scorer_missing_skills": {
+          "factors": {
+            "field": 0,
+            "required": 0,
+            "interests": 0,
+            "preferred": 0
+          },
+          "explanation": "Insufficient requirements to assess. Required skills 0/0 (0.00 points); preferred 0/0 (0.00 points); field 0.00 points; interests 0.00 points. No mapped skills: requirements and gaps are unknown. No profile skills supplied; zero matches reflect missing profile evidence, not proven inability. Academic-field compatibility is unassessed: no role-specific field mapping. Interests use role titles only. Missing weights are not redistributed. Not a hiring probability.",
+          "match_score": null,
+          "matched_skills": [],
+          "missing_skills": [],
+          "required_total": 0,
+          "preferred_total": 0,
+          "required_matched": 0,
+          "assessment_status": "insufficient",
+          "preferred_matched": 0
+        },
+        "availability_filter_present": true
+      }
+    }
+  ],
+  "provider_requests": 0,
+  "real_preview_status": "replacement_key_configured_pending_admin_preview",
+  "security_advisors": {
+    "guarded_authenticated_definer_functions": 11,
+    "new_guarded_import_functions": 6,
+    "anonymous_execute": false,
+    "existing_leaked_password_protection_warning": true
+  }
+}

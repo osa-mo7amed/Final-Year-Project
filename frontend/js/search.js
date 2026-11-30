@@ -208,7 +208,7 @@ function renderJobResults(jobs) {
 
     let skillTagsHtml = '';
     job.skills_list.slice(0, 5).forEach(s => {
-      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name)}</span>`;
+      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name)} · ${s.is_required?'Required':'Preferred'}</span>`;
     });
 
     card.innerHTML = `
@@ -249,6 +249,7 @@ function renderJobResults(jobs) {
     card.querySelector('a').textContent = 'View skill analysis';
     const details = document.createElement('button'); details.className = 'btn btn-outline'; details.textContent = 'View details';
     details.onclick = () => SavedJobs.details(job); actions.append(details);
+    if(externalSource(job))card.appendChild(jobSourceNotice(job));
     container.appendChild(card);
   });
 }

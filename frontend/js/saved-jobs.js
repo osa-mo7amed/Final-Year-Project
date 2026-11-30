@@ -5,6 +5,9 @@ const SavedJobs = (() => {
   function availability(job, now = new Date()) {
     if (!job) return 'Unavailable';
     if (job.status && job.status !== 'Active') return 'Closed';
+    const meta=job.external_metadata;
+    if(meta?.expires_at && new Date(meta.expires_at)<=now)return 'Expired';
+    if(meta?.valid_until && new Date(meta.valid_until)<=now)return 'Stale — needs review';
     const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kuala_Lumpur', year:'numeric', month:'2-digit', day:'2-digit'}).format(now);
     return job.deadline && job.deadline < today ? 'Expired' : 'Available';
   }
@@ -103,6 +106,7 @@ const SavedJobs = (() => {
     const description = document.createElement('p'); description.textContent = job.description;
     const close = document.createElement('button'); close.className = 'btn btn-outline'; close.textContent = 'Close'; close.onclick = () => dialog.close();
     dialog.append(title, meta, description, button(job.job_posting_id), close);
+    if(typeof jobSourceNotice==='function')dialog.insertBefore(jobSourceNotice(job),close);
     dialog.addEventListener('close', () => dialog.remove());
     document.body.append(dialog); dialog.showModal();
   }

@@ -111,7 +111,7 @@ function resetAnalysis(message) {
   document.getElementById('header-job-subtitle').textContent = 'Skill analysis';
   document.getElementById('analysis-save-slot').replaceChildren();
   ['header-apply-btn','bottom-apply-btn'].forEach(id => {
-    const button = document.getElementById(id); button.disabled = true; button.textContent = 'Submit application';
+    const button = document.getElementById(id); button.disabled = true; button.textContent = 'Application action';
   });
 }
 
@@ -133,7 +133,10 @@ async function analyzeJob(jobId) {
   document.getElementById('analysis-state').textContent = '';
   document.getElementById('analysis-results').hidden = false;
   document.getElementById('analysis-save-slot').replaceChildren(SavedJobs.button(jobId));
-  ['header-apply-btn','bottom-apply-btn'].forEach(id => {document.getElementById(id).disabled = false;});
+  ['header-apply-btn','bottom-apply-btn'].forEach(id => {document.getElementById(id).disabled = job.source_lookup_failed&&!externalSource(job);document.getElementById(id).textContent=externalApplyLabel(job);});
+  document.getElementById('analysis-source-notice')?.remove();
+  const sourceNotice=jobSourceNotice(job);sourceNotice.id='analysis-source-notice';
+  document.getElementById('analysis-results').prepend(sourceNotice);
 
   // Header Subtitle
   document.getElementById('header-job-subtitle').textContent =
@@ -247,9 +250,11 @@ function setupEventListeners() {
 
   const handleApply = async () => {
     if (!currentJobId || !currentJobData) return;
+    if(openExternalApplication(currentJobData))return;
+    if(currentJobData.source_lookup_failed){showToast('Source details could not be verified. Reload and try again.','error');return;}
 
     const btns = [document.getElementById('header-apply-btn'), document.getElementById('bottom-apply-btn')];
-    btns.forEach(b => { b.disabled = true; b.textContent = 'Submitting…'; });
+    btns.forEach(b => { b.disabled = true; b.textContent = 'Recording…'; });
 
     const { error } = await supabaseClient
       .from('applications')
@@ -265,7 +270,7 @@ function setupEventListeners() {
       } else {
         showToast('Your application could not be recorded. Refresh the page to check availability and try again.', 'error');
       }
-      btns.forEach(b => { b.disabled = false; b.textContent = 'Submit application'; });
+      btns.forEach(b => { b.disabled = false; b.textContent = 'Record application locally'; });
     } else {
       showToast('Application recorded in InternMatch. This does not send it to the employer.', 'success');
       btns.forEach(b => { b.textContent = 'Application recorded'; });

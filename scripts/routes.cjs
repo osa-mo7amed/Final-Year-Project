@@ -10,6 +10,7 @@ const routes = {
   '/reset-password':'frontend/pages/reset-password.html',
   '/admin':'frontend/pages/admin-dashboard.html',
   '/admin/jobs':'frontend/pages/admin-jobs.html',
+  '/admin/imports':'frontend/pages/admin-imports.html',
   '/admin/users':'frontend/pages/admin-users.html',
   '/evaluation':'frontend/pages/evaluation-runner.html'
 };
