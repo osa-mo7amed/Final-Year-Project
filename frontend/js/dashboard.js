@@ -105,50 +105,11 @@ async function generateAndRenderRecommendations() {
     const card = document.createElement('div');
     card.className = 'job-card';
 
-    // Format deadline
-    const deadlineText = job.deadline
-      ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : 'No deadline listed';
-
-    // Render skill chips
-    let skillTagsHtml = '';
-    const skillsList = job.matched_skills && job.missing_skills
-      ? [...job.matched_skills, ...job.missing_skills]
-      : (job.skills || []);
-
-    skillsList.slice(0, 6).forEach(s => {
-      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name || s)} · ${s.is_required?'Required':'Preferred'}</span>`;
-    });
-
-    const assessment = assessmentView(job);
-
-    card.innerHTML = `
-      <div class="job-card-header">
-        <div>
-          <h3 class="job-title">${escapeHtml(job.title)}</h3>
-          <div class="job-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</div>
-        </div>
-        <div class="score-badge">
-          ${escapeHtml(assessment.label)}<br><small>${escapeHtml(assessment.counts)}</small>
-        </div>
-      </div>
-
-      <p>${escapeHtml(job.explanation)}</p>
-      <div class="tag-container">
-        ${skillTagsHtml}
-      </div>
-
-      <div class="job-meta-row" style="align-items: center; justify-content: space-between; margin-bottom: 0;">
-        <span>${escapeHtml(job.job_type)} · Deadline: ${deadlineText}</span>
-        <div class="saved-job-actions">
-          <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px;">View skill analysis</a>
-          <button class="btn btn-outline view-details-btn" data-id="${job.job_posting_id}" style="font-size: 0.82rem; padding: 6px 14px;">View details</button>
-        </div>
-      </div>
-    `;
+    card.className = 'job-card job-card-clean';
+    card.innerHTML = jobCardMarkup(job, [...(job.matched_skills || []), ...(job.missing_skills || [])]);
 
     card.querySelector('.job-meta-row > div').prepend(SavedJobs.button(job.job_posting_id));
-    if(externalSource(job))card.appendChild(jobSourceNotice(job));
+    if(externalSource(job))card.appendChild(jobSourceNotice(job,true));
     container.appendChild(card);
   });
 }

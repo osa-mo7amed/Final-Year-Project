@@ -60,6 +60,14 @@ input,select,textarea {min-width:0}
 .card,.job-card,.filters-panel,.eval-card {border-color:var(--im-border);box-shadow:var(--shadow-sm)}
 .card-header,.column-banner {gap:16px;flex-wrap:wrap}
 .job-card {padding:28px;border-radius:18px;position:relative}
+.job-card-clean .job-card-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,210px);gap:24px;margin-bottom:18px}
+.job-card-clean .job-card-identity{min-width:0}.job-card-clean .job-title{font-size:1.16rem;line-height:1.4;overflow-wrap:anywhere;margin:0 0 6px}
+.job-card-clean .job-company{display:block;margin:0 0 4px;font-size:.9rem;overflow-wrap:anywhere}.job-card-location{font-size:.82rem;color:var(--im-text-muted);margin:0;overflow-wrap:anywhere}.job-card-location span{margin:0 6px}
+.job-card-clean .score-badge{font-family:inherit;border-radius:12px;background:#f0f5f0;border:0;padding:12px 14px;font-size:.92rem;line-height:1.5;align-self:start;color:#264d40}.score-caption{display:block;font-size:.68rem;font-weight:400;margin-top:4px;color:#586c60}
+.job-card-clean .tag-container{gap:8px;margin:12px 0}.job-card-clean .tag-chip{background:#f6f8f5;border-color:#e2e8df;border-radius:6px;font-size:.78rem;padding:5px 9px;gap:8px}.job-card-clean .tag-chip small{font-size:.64rem;color:#657267}.job-skills-more{font-size:.76rem;align-self:center;color:var(--im-text-muted)}
+.job-card-disclosure{font-size:.82rem;color:var(--im-text-muted);margin-top:8px}.job-card-disclosure summary{cursor:pointer;width:fit-content;padding:8px 0;color:#375c4b;font-weight:500}.job-card-disclosure summary:focus-visible{outline:2px solid #375c4b;outline-offset:3px}.job-card-disclosure[open]{padding-bottom:8px}.job-card-disclosure p{line-height:1.7;margin:8px 0;overflow-wrap:anywhere}.job-card-disclosure .job-match-counts{font-weight:600}
+.job-card-clean .job-card-footer{border-top:1px solid var(--im-border);padding-top:16px;margin:12px 0 0;justify-content:space-between;gap:12px;font-size:.78rem}.job-card-clean .saved-job-actions{gap:8px}.job-card-clean .saved-job-actions .btn{padding:9px 13px;font-size:.8rem;min-height:40px}.job-card-source{margin-top:8px;font-size:.75rem}
+@media(max-width:640px){.job-card-clean .job-card-header{grid-template-columns:1fr;gap:12px}.job-card-clean .score-badge{justify-self:start;max-width:100%;padding:8px 12px}.job-card-clean .score-caption{display:inline;margin-left:10px}.job-card-clean .saved-job-actions{display:flex;width:100%;flex-wrap:wrap}.job-card-clean .saved-job-actions .btn{flex:1 1 120px}.job-card-clean .job-card-footer{align-items:flex-start}.job-card-clean .tag-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 .job-card:hover {border-color:#9cb6a1;box-shadow:var(--shadow-md)}
 .job-company {color:#597063}.job-meta-row {gap:10px 20px}
 .strength-card {background:linear-gradient(110deg,#fff,#eef4e9);border-color:#d9e4d2;box-shadow:none}

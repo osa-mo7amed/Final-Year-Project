@@ -196,60 +196,12 @@ function renderJobResults(jobs) {
     const card = document.createElement('div');
     card.className = 'job-card';
 
-    // Monogram initials
-    const words = job.company.split(' ').filter(Boolean);
-    const monogram = words.length >= 2
-      ? (words[0][0] + words[1][0]).toUpperCase()
-      : job.company.slice(0, 2).toUpperCase();
-
-    const deadlineText = job.deadline
-      ? new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
-      : 'Open';
-
-    let skillTagsHtml = '';
-    job.skills_list.slice(0, 5).forEach(s => {
-      skillTagsHtml += `<span class="tag-chip">${escapeHtml(s.skill_name)} · ${s.is_required?'Required':'Preferred'}</span>`;
-    });
-
-    card.innerHTML = `
-      <div style="display: flex; gap: 16px; align-items: flex-start;">
-        <div style="width: 44px; height: 44px; border-radius: 8px; background: #212d3d; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: #38bdf8; flex-shrink: 0;">
-          ${escapeHtml(monogram)}
-        </div>
-
-        <div style="flex: 1;">
-          <div class="job-card-header">
-            <div>
-              <h3 class="job-title" style="font-size: 1.1rem;">${escapeHtml(job.title)}</h3>
-              <div class="job-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</div>
-            </div>
-            <div class="score-badge" style="font-size: 0.85rem; padding: 4px 10px;">
-              ${escapeHtml(assessmentView(job).label)}<br><small>${escapeHtml(assessmentView(job).counts)}</small>
-            </div>
-          </div>
-
-          <div style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 8px;">
-            ${escapeHtml(job.job_type)} · Deadline: ${deadlineText}
-          </div>
-
-          <div class="tag-container" style="margin-bottom: 12px;">
-            ${skillTagsHtml}
-          </div>
-
-          <div style="display: flex; justify-content: flex-end;">
-            <a href="/skill-analysis?job_id=${job.job_posting_id}" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 16px;">View</a>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const actions = card.querySelector('a').parentElement;
-    actions.className = 'saved-job-actions';
+    card.className = 'job-card job-card-clean';
+    card.innerHTML = jobCardMarkup(job, job.skills_list || []);
+    const actions = card.querySelector('.saved-job-actions');
     actions.prepend(SavedJobs.button(job.job_posting_id));
-    card.querySelector('a').textContent = 'View skill analysis';
-    const details = document.createElement('button'); details.className = 'btn btn-outline'; details.textContent = 'View details';
-    details.onclick = () => SavedJobs.details(job); actions.append(details);
-    if(externalSource(job))card.appendChild(jobSourceNotice(job));
+    card.querySelector('.view-details-btn').onclick = () => SavedJobs.details(job);
+    if(externalSource(job))card.appendChild(jobSourceNotice(job,true));
     container.appendChild(card);
   });
 }
