@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {database,actor}=require('./database.cjs');
 const {normalize,defaultConfig}=require('../server/jobs/eligibility.cjs');
 const admin='11111111-1111-4111-8111-111111111111',student='22222222-2222-4222-8222-222222222222';
-async function setup(){const db=await database();await db.exec(fs.readFileSync('db/009_job_api_imports.sql','utf8'));for(const id of [admin,student]){await db.query('insert into auth.users(id,email_confirmed_at) values($1,now())',[id]);await db.query('insert into auth.sessions values($1,$1)',[id]);}await db.query("update public.users set role='Admin' where id=$1",[admin]);return db;}
+async function setup(){const db=await database();await db.exec(fs.readFileSync('db/009_job_api_imports.sql','utf8'));await db.exec(fs.readFileSync('db/010_job_publication_review.sql','utf8'));for(const id of [admin,student]){await db.query('insert into auth.users(id,email_confirmed_at) values($1,now())',[id]);await db.query('insert into auth.sessions values($1,$1)',[id]);}await db.query("update public.users set role='Admin' where id=$1",[admin]);return db;}
 const raw={job_id:'test-1',job_title:'Software Internship',employer_name:'Synthetic Employer',job_country:'MY',job_location:'Malaysia',job_employment_type:'INTERN',job_description:'Requirements:\nPython required.',job_apply_link:'https://example.com/jobs/1',job_google_link:'https://example.com/source/1',job_apply_is_direct:true};
 async function stage(db,change={},status='completed'){
  await actor(db,admin);const p=normalize({...raw,...change},[{skill_id:1,skill_name:'Python'}]);
@@ -11,7 +11,33 @@ async function stage(db,change={},status='completed'){
  const cid=(await db.query('select candidate_id from job_import_candidates where run_id=$1',[rid])).rows[0].candidate_id;
  return {rid,cid,p};
 }
-async function approve(db,cid){await db.query('select public.review_job_import($1,true,$2,true,null)',[cid,'Reviewed source rights and eligibility evidence.']);}
+async function approve(db,cid){await db.query('select public.review_job_import($1,true,$2,true,null,true)',[cid,'Reviewed source rights and eligibility evidence.']);}
+
+test('review fails closed; uncertain listings need resolution; expired approved listings never publish',async()=>{
+ const db=await setup();try{
+  await db.exec('update private.job_import_settings set publication_enabled=true');
+  const uncertain=await stage(db,{job_description:'Requirements: Minimum 2 years experience required. Python required.'},'bounded');
+  assert.equal(uncertain.p.decision,'review');
+  await assert.rejects(db.query('select review_job_import($1,true,null,true,null,true)',[uncertain.cid]),/eligibility/);
+  await assert.rejects(db.query('select review_job_import($1,true,$2,true,null,false)',[uncertain.cid,'Reviewed source evidence']),/eligibility/);
+  await db.query('select publish_job_import($1)',[uncertain.rid]);
+  assert.equal((await db.query('select count(*) n from job_postings')).rows[0].n,0);
+  await approve(db,uncertain.cid);await db.query('select publish_job_import($1)',[uncertain.rid]);
+  assert.equal((await db.query('select count(*) n from job_postings')).rows[0].n,1);
+  for(const field of ['expires_at','valid_until','retrieved_at','deadline']){
+   const c=await stage(db,{job_id:'expired-'+field,job_title:'Software Internship '+field});await approve(db,c.cid);await db.exec('reset role');
+   const path=field==='deadline'?['job','deadline']:['source',field];
+   await db.query("update job_import_candidates set payload=jsonb_set(payload,$1,to_jsonb((now()-interval '2 days')::text)) where candidate_id=$2",[path,c.cid]);
+   await actor(db,admin);await db.query('select publish_job_import($1)',[c.rid]);
+   assert.equal((await db.query('select outcome from job_import_candidates where candidate_id=$1',[c.cid])).rows[0].outcome,'stale_preview_refresh_required');
+  }
+  assert.equal((await db.query('select count(*) n from job_postings')).rows[0].n,1);
+  await db.exec('reset role; delete from private.job_import_settings');await actor(db,admin);
+  assert.equal((await db.query('select job_import_publication_enabled() enabled')).rows[0].enabled,false);
+  await assert.rejects(db.query('select publish_job_import($1)',[uncertain.rid]),/Publication disabled/);
+  await actor(db,student);await assert.rejects(db.query('select job_import_publication_enabled()'),/Not authorized/);
+ }finally{await db.close();}
+});
 test('import lifecycle: publication gate, upserts, preservation, conflicts, closure and RLS',async()=>{
  const db=await setup();try{
   const first=await stage(db);await approve(db,first.cid);

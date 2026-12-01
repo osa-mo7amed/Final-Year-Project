@@ -2,6 +2,10 @@
 
 ## Runtime and configuration
 
+Publication enablement on 1 December 2026: see [the verification and rollback record](job-publication.md).
+The hosted database gate and ignored local server configuration are enabled. Render still needs
+the updated code and `JOBS_PUBLISH_ENABLED=true` in its own environment. No listings were published.
+
 Node.js 22+ runs the local static server and tests. pnpm installs the pinned PGlite development dependency;
 `pnpm-lock.yaml` records exact resolution. Browser Supabase SDK is pinned to 2.57.4 from jsDelivr.
 Internet access is required for that SDK and the connected backend. No privileged key is shipped.

@@ -1,5 +1,10 @@
 # Jobs API integration — 1 December 2026
 
+**Update:** publication hardening has been applied and the shared database/local configuration
+gates enabled. Render deployment remains a separate step. See [current status, verification,
+deployment and rollback instructions](job-publication.md). The initial rollout record below
+describes the earlier disabled state.
+
 **Migration applied to the shared Supabase project on 1 December 2026 after explicit approval.**
 Project: `uszwimitxmzqwtqlugxx`. Hosted migration: `20261130230556_job_api_imports`.
 All existing row counts/fingerprints and the scoring function match the pre-migration snapshot.

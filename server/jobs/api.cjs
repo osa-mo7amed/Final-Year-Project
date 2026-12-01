@@ -53,7 +53,9 @@ async function handleJobsApi(req,res,{fetchImpl=fetch}={}) {
     const config=configuration();
     if(req.method==='GET'&&pathname==='/api/job-imports'){
       const runs=await db('/rest/v1/job_import_runs?select=*&order=created_at.desc&limit=20');
-      send(200,{runs,config,keyConfigured:!!process.env.JSEARCH_API_KEY,publishingEnabled:process.env.JOBS_PUBLISH_ENABLED==='true'});return true;
+      const serverPublishingEnabled=process.env.JOBS_PUBLISH_ENABLED==='true';
+      const databasePublishingEnabled=await db('/rest/v1/rpc/job_import_publication_enabled',{})===true;
+      send(200,{runs,config,keyConfigured:!!process.env.JSEARCH_API_KEY,serverPublishingEnabled,databasePublishingEnabled,publishingEnabled:serverPublishingEnabled&&databasePublishingEnabled});return true;
     }
     const detail=pathname.match(/^\/api\/job-imports\/([0-9]+)$/);
     if(req.method==='GET'&&detail){send(200,{candidates:await db(`/rest/v1/job_import_candidates?run_id=eq.${detail[1]}&order=candidate_id&limit=1000`)});return true;}
@@ -76,7 +78,7 @@ async function handleJobsApi(req,res,{fetchImpl=fetch}={}) {
       return true;
     }
     if(pathname==='/api/job-imports/review'&&req.method==='POST'){
-      send(200,{result:await db('/rest/v1/rpc/review_job_import',{p_candidate_id:body.candidate_id,p_approve:body.approve===true,p_note:body.note||'',p_rights_confirmed:body.rights_confirmed===true,p_job:body.job||null})});return true;
+      send(200,{result:await db('/rest/v1/rpc/review_job_import',{p_candidate_id:body.candidate_id,p_approve:body.approve===true,p_note:body.note||'',p_rights_confirmed:body.rights_confirmed===true,p_job:body.job||null,p_eligibility_resolved:body.eligibility_resolved===true})});return true;
     }
     if(pathname==='/api/job-imports/publish'&&req.method==='POST'){
       if(process.env.JOBS_PUBLISH_ENABLED!=='true'){send(409,{error:'publication_disabled_pending_deployment_review'});return true;}

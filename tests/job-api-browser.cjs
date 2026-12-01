@@ -18,7 +18,7 @@ function mockSDK(){
  window.supabase={createClient:()=>api};
 }
 (async()=>{
- const out='docs/evidence/job-api';fs.mkdirSync(out,{recursive:true});const report=[];
+ const out='docs/evidence/job-publication';fs.mkdirSync(out,{recursive:true});const report=[];
  const server=require('node:child_process').spawn(process.execPath,['scripts/serve.cjs'],{env:{...process.env,PORT:'8089'},windowsHide:true});
  await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);server.once('exit',c=>reject(Error('Server exited '+c)));});
  let browser;
@@ -26,14 +26,15 @@ function mockSDK(){
   const ctx=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
   await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:`(${mockSDK.toString()})()`}));
   await ctx.route('https://example.com/**',r=>r.fulfill({body:'Synthetic external employer page'}));
-  const state=fixture();let mode='normal';
+  const state=fixture();let mode='normal';let publishing=false,publishCalls=0;
   await ctx.route('**/api/job-imports**',async route=>{
    const url=new URL(route.request().url()),body=route.request().postDataJSON();let data;
    if(mode==='outage')return route.fulfill({status:503,json:{error:'database_unavailable'}});
-   if(url.pathname.endsWith('/review')){const c=state.candidates.find(c=>c.candidate_id===body.candidate_id);c.review_status=body.approve?'approved':'rejected';c.rights_confirmed=body.rights_confirmed;c.review_note=body.note;data={result:null};}
+   if(url.pathname.endsWith('/review')){const c=state.candidates.find(c=>c.candidate_id===body.candidate_id);c.review_status=body.approve?'approved':'rejected';c.rights_confirmed=body.rights_confirmed;c.eligibility_resolved=body.eligibility_resolved;c.review_note=body.note;c.payload.job=body.job;data={result:null};}
+   else if(url.pathname.endsWith('/publish')){publishCalls++;for(const c of state.candidates)if(c.review_status==='approved')c.outcome='imported';data={result:{imported:1}};}
    else if(url.pathname.endsWith('/preview'))data={run_id:1,status:'completed'};
    else if(url.pathname.endsWith('/1'))data={candidates:mode==='empty'?[]:state.candidates};
-   else data={config,keyConfigured:true,publishingEnabled:false,runs:[mode==='empty'?{...state.run,counts:{fetched:0,eligible:0,uncertain:0,rejected:0}}:state.run]};
+   else data={config,keyConfigured:true,publishingEnabled:publishing,serverPublishingEnabled:publishing,databasePublishingEnabled:publishing,runs:[mode==='empty'?{...state.run,counts:{fetched:0,eligible:0,uncertain:0,rejected:0}}:state.run]};
    return route.fulfill({json:data});
   });
   for(const route of ['/admin/imports','/jobs','/dashboard','/skill-analysis?job_id=1','/profile']){
@@ -42,7 +43,10 @@ function mockSDK(){
    if(route==='/admin/imports'){
     await page.locator('#preview-btn').click();await page.waitForSelector('.import-card');assert.equal(await page.locator('.import-card').count(),4);assert.equal(await page.locator('#publish-btn').isDisabled(),true);
     await page.selectOption('#decision-filter','review');assert.equal(await page.locator('.import-card').count(),1);
-    await page.locator('.import-card textarea').last().fill('Confirmed graduate eligibility with employer; two years is a preference.');await page.locator('.import-card input[type=checkbox]').check();await page.getByRole('button',{name:'Approve for publication'}).click();await page.waitForFunction(()=>document.querySelector('.import-badge').textContent.includes('approved'));
+    const external=page.waitForEvent('popup');await page.getByRole('link',{name:'View original listing ↗',exact:true}).click();const destination=await external;assert.equal(new URL(destination.url()).hostname,'example.com');await destination.close();assert.equal(await page.evaluate(()=>window.__applicationWrites),0);
+    await page.getByText('Edit job details',{exact:true}).click();await page.getByLabel('Job title',{exact:true}).fill('Graduate Business Analyst — reviewed');
+    await page.locator('.import-card textarea').last().fill('Confirmed graduate eligibility with employer; two years is a preference.');for(const box of await page.locator('.import-card input[type=checkbox]').all())await box.check();await page.getByRole('button',{name:'Approve for publication'}).click();await page.waitForFunction(()=>document.querySelector('.import-badge').textContent.includes('Approved'));
+    assert.equal(state.candidates[1].payload.job.title,'Graduate Business Analyst — reviewed');assert.equal(publishCalls,0);publishing=true;await page.reload();await page.selectOption('#run-selector','1');await page.waitForFunction(()=>!document.getElementById('publish-btn').disabled);assert.equal(publishCalls,0);await page.locator('#publish-btn').click();await page.waitForFunction(()=>document.getElementById('import-message').textContent.includes('Publication complete'));assert.equal(publishCalls,1);
     await page.selectOption('#decision-filter','all');
    }else if(route==='/dashboard'){
     await page.locator('.view-details-btn').first().click();assert.equal(await page.locator('#modal-apply-btn').innerText(),'Apply on employer website');
@@ -55,8 +59,8 @@ function mockSDK(){
    await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});
    await page.screenshot({path:`${out}/${name}-${width}.png`,fullPage:true});report.push({route,width,overflow,errors});
    if(route==='/admin/imports'){
-    mode='empty';await page.reload();await page.selectOption('#run-selector','1');await page.waitForFunction(()=>document.getElementById('run-status').textContent.includes('Fetch succeeded; no eligible'));assert.match(await page.locator('#run-status').innerText(),/Fetch succeeded; no eligible/);
-    mode='outage';await page.reload();await page.waitForFunction(()=>document.getElementById('import-message').textContent.includes('database unavailable'));mode='normal';
+    mode='empty';await page.reload();await page.selectOption('#run-selector','1');await page.waitForFunction(()=>document.getElementById('run-status').textContent.includes('No suitable listings were found'));assert.match(await page.locator('#run-status').innerText(),/No suitable listings were found/);
+    mode='outage';await page.reload();await page.waitForFunction(()=>document.getElementById('import-message').textContent.includes('could not reach the database'));mode='normal';
    }
    await page.close();
   }await ctx.close();
